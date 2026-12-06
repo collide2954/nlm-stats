@@ -1,13 +1,13 @@
 export default {
-  "generated": "2026-11-29T15:38:13.177Z",
+  "generated": "2026-12-06T15:44:23.126Z",
   "entrez": [
     {
       "db": "pubmed",
       "name": "PubMed",
       "description": "PubMed bibliographic record",
-      "build": "Build-2026.11.28.12.10",
-      "count": 41515428,
-      "updated": "2026-11-28",
+      "build": "Build-2026.12.06.06.02",
+      "count": 41552978,
+      "updated": "2026-12-06",
       "fields": 48,
       "links": 47
     },
@@ -15,9 +15,9 @@ export default {
       "db": "protein",
       "name": "Protein",
       "description": "Protein sequence record",
-      "build": "Build261127-1356m.1",
-      "count": 1670145659,
-      "updated": "2026-11-28",
+      "build": "Build261204-1951m.1",
+      "count": 1671931862,
+      "updated": "2026-12-05",
       "fields": 33,
       "links": 39
     },
@@ -25,9 +25,9 @@ export default {
       "db": "nuccore",
       "name": "Nucleotide",
       "description": "Core Nucleotide db",
-      "build": "Build261127-1555m.1",
-      "count": 746806288,
-      "updated": "2026-11-28",
+      "build": "Build261203-1405m.1",
+      "count": 747359687,
+      "updated": "2026-12-04",
       "fields": 34,
       "links": 37
     },
@@ -35,9 +35,9 @@ export default {
       "db": "ipg",
       "name": "Identical Protein Groups",
       "description": "Identical Protein Groups DB",
-      "build": "Build261125-1713.1",
-      "count": 1264811960,
-      "updated": "2026-11-28",
+      "build": "Build261201-1648.1",
+      "count": 1266409304,
+      "updated": "2026-12-04",
       "fields": 20,
       "links": 2
     },
@@ -45,9 +45,9 @@ export default {
       "db": "structure",
       "name": "Structure",
       "description": "Three-dimensional molecular model",
-      "build": "Build261125-1700.1",
-      "count": 263484,
-      "updated": "2026-11-25",
+      "build": "Build261202-1800.1",
+      "count": 263768,
+      "updated": "2026-12-02",
       "fields": 53,
       "links": 16
     },
@@ -85,9 +85,9 @@ export default {
       "db": "annotinfo",
       "name": "AnnotInfo",
       "description": "Annotinfo Database",
-      "build": "Build261128-1450.1",
-      "count": 2794,
-      "updated": "2026-11-28",
+      "build": "Build261205-1445.1",
+      "count": 2800,
+      "updated": "2026-12-05",
       "fields": 14,
       "links": 0
     },
@@ -95,9 +95,9 @@ export default {
       "db": "assembly",
       "name": "Assembly",
       "description": "Genome Assembly Database",
-      "build": "Build261128-2115.1",
-      "count": 4191052,
-      "updated": "2026-11-28",
+      "build": "Build261205-2020.1",
+      "count": 4286836,
+      "updated": "2026-12-05",
       "fields": 51,
       "links": 10
     },
@@ -115,9 +115,9 @@ export default {
       "db": "biosample",
       "name": "BioSample",
       "description": "BioSample Database",
-      "build": "Build261127-2031m.1",
-      "count": 61813964,
-      "updated": "2026-11-28",
+      "build": "Build261130-1546m.1",
+      "count": 61853353,
+      "updated": "2026-11-30",
       "fields": 14,
       "links": 11
     },
@@ -125,9 +125,9 @@ export default {
       "db": "blastdbinfo",
       "name": "BlastdbInfo",
       "description": "BlastdbInfo Database",
-      "build": "Build261128-1237.1",
-      "count": 4786482,
-      "updated": "2026-11-28",
+      "build": "Build261205-1237.1",
+      "count": 4795380,
+      "updated": "2026-12-05",
       "fields": 15,
       "links": 0
     },
@@ -135,9 +135,9 @@ export default {
       "db": "books",
       "name": "Books",
       "description": "Books Database",
-      "build": "Build261129-0215.1",
-      "count": 1338229,
-      "updated": "2026-11-29",
+      "build": "Build261206-0205.1",
+      "count": 1338465,
+      "updated": "2026-12-06",
       "fields": 33,
       "links": 9
     },
@@ -155,9 +155,9 @@ export default {
       "db": "clinvar",
       "name": "ClinVar",
       "description": "ClinVar Database",
-      "build": "Build261123-1425.2",
-      "count": 4714028,
-      "updated": "2026-11-24",
+      "build": "Build261130-0750.3",
+      "count": 4714192,
+      "updated": "2026-12-05",
       "fields": 47,
       "links": 10
     },
@@ -175,9 +175,9 @@ export default {
       "db": "gene",
       "name": "Gene",
       "description": "Gene database",
-      "build": "Build261127-0130m.1",
-      "count": 102488959,
-      "updated": "2026-11-27",
+      "build": "Build261205-2230m.1",
+      "count": 102761533,
+      "updated": "2026-12-06",
       "fields": 36,
       "links": 33
     },
@@ -185,9 +185,9 @@ export default {
       "db": "gds",
       "name": "GEO DataSets",
       "description": "GEO DataSets",
-      "build": "Build261128-1922.1",
-      "count": 9198682,
-      "updated": "2026-11-28",
+      "build": "Build261205-1922.1",
+      "count": 9224132,
+      "updated": "2026-12-05",
       "fields": 31,
       "links": 10
     },
@@ -205,9 +205,9 @@ export default {
       "db": "medgen",
       "name": "MedGen",
       "description": "Medgen Database",
-      "build": "Build261128-2327.1",
-      "count": 236552,
-      "updated": "2026-11-28",
+      "build": "Build261205-2327.1",
+      "count": 235166,
+      "updated": "2026-12-05",
       "fields": 24,
       "links": 15
     },
@@ -215,9 +215,9 @@ export default {
       "db": "mesh",
       "name": "MeSH",
       "description": "MeSH Database",
-      "build": "Build261129-0310.1",
+      "build": "Build261206-0310.1",
       "count": 355819,
-      "updated": "2026-11-29",
+      "updated": "2026-12-06",
       "fields": 14,
       "links": 3
     },
@@ -225,9 +225,9 @@ export default {
       "db": "nlmcatalog",
       "name": "NLM Catalog",
       "description": "NLM Catalog Database",
-      "build": "Build261129-0615.1",
-      "count": 1976168,
-      "updated": "2026-11-29",
+      "build": "Build261206-0615.1",
+      "count": 1976435,
+      "updated": "2026-12-06",
       "fields": 42,
       "links": 1
     },
@@ -235,9 +235,9 @@ export default {
       "db": "omim",
       "name": "OMIM",
       "description": "OMIM records",
-      "build": "Build261129-0305.1",
-      "count": 29793,
-      "updated": "2026-11-29",
+      "build": "Build261206-0305.1",
+      "count": 29795,
+      "updated": "2026-12-06",
       "fields": 22,
       "links": 18
     },
@@ -245,9 +245,9 @@ export default {
       "db": "orgtrack",
       "name": "Orgtrack",
       "description": "Orgtrack Database",
-      "build": "Build261129-0120.1",
-      "count": 9629,
-      "updated": "2026-11-29",
+      "build": "Build261205-0120.1",
+      "count": 9652,
+      "updated": "2026-12-05",
       "fields": 37,
       "links": 3
     },
@@ -255,9 +255,9 @@ export default {
       "db": "pmc",
       "name": "PMC",
       "description": "PubMed Central",
-      "build": "Build-2026.11.29.07.05",
-      "count": 12829299,
-      "updated": "2026-11-29",
+      "build": "Build-2026.12.06.09.35",
+      "count": 12847459,
+      "updated": "2026-12-06",
       "fields": 45,
       "links": 18
     },
@@ -275,9 +275,9 @@ export default {
       "db": "pcassay",
       "name": "PubChem BioAssay",
       "description": "PubChem BioAssay Database",
-      "build": "Build261124-1332m.1",
-      "count": 1886758,
-      "updated": "2026-11-24",
+      "build": "Build261202-0427m.1",
+      "count": 1886759,
+      "updated": "2026-12-02",
       "fields": 41,
       "links": 33
     },
@@ -285,9 +285,9 @@ export default {
       "db": "protfam",
       "name": "Protein Family Models",
       "description": "protfam DB",
-      "build": "Build261127-2315.1",
-      "count": 159878,
-      "updated": "2026-11-27",
+      "build": "Build261204-2315.1",
+      "count": 159997,
+      "updated": "2026-12-04",
       "fields": 24,
       "links": 5
     },
@@ -295,9 +295,9 @@ export default {
       "db": "pccompound",
       "name": "PubChem Compound",
       "description": "PubChem Compound Database",
-      "build": "Build261128-0825m.1",
-      "count": 125069300,
-      "updated": "2026-11-28",
+      "build": "Build261205-0430m.1",
+      "count": 125069672,
+      "updated": "2026-12-05",
       "fields": 41,
       "links": 28
     },
@@ -305,9 +305,9 @@ export default {
       "db": "pcsubstance",
       "name": "PubChem Substance",
       "description": "PubChem Substance Database",
-      "build": "Build261128-0825m.1",
-      "count": 352768175,
-      "updated": "2026-11-28",
+      "build": "Build261205-0430m.1",
+      "count": 352759321,
+      "updated": "2026-12-05",
       "fields": 21,
       "links": 19
     },
@@ -315,9 +315,9 @@ export default {
       "db": "seqannot",
       "name": "SeqAnnot",
       "description": "SeqAnnot Database",
-      "build": "Build261128-1034.1",
-      "count": 560818,
-      "updated": "2026-11-28",
+      "build": "Build261205-0834.1",
+      "count": 561657,
+      "updated": "2026-12-05",
       "fields": 14,
       "links": 2
     },
@@ -335,9 +335,9 @@ export default {
       "db": "sra",
       "name": "SRA",
       "description": "SRA Database",
-      "build": "Build261129-0513m.1",
-      "count": 47989610,
-      "updated": "2026-11-29",
+      "build": "Build261206-0344.1",
+      "count": 48273716,
+      "updated": "2026-12-06",
       "fields": 22,
       "links": 9
     },
@@ -345,9 +345,9 @@ export default {
       "db": "taxonomy",
       "name": "Taxonomy",
       "description": "Taxonomy db",
-      "build": "Build261129-0230.1",
-      "count": 3180387,
-      "updated": "2026-11-29",
+      "build": "Build261206-0825.1",
+      "count": 3183240,
+      "updated": "2026-12-06",
       "fields": 21,
       "links": 20
     },
@@ -365,9 +365,9 @@ export default {
       "db": "gtr",
       "name": "GTR",
       "description": "GTR Database",
-      "build": "Build261129-0120.1",
-      "count": 63475,
-      "updated": "2026-11-29",
+      "build": "Build261206-0120.1",
+      "count": 63476,
+      "updated": "2026-12-06",
       "fields": 65,
       "links": 4
     }
@@ -383,98 +383,98 @@ export default {
           "db": "pubmed",
           "label": "Journal Article",
           "term": "journal article[pt]",
-          "count": 38873598
+          "count": 38907407
         },
         {
           "id": "pt-review",
           "db": "pubmed",
           "label": "Review",
           "term": "review[pt]",
-          "count": 4116125
+          "count": 4120479
         },
         {
           "id": "pt-case",
           "db": "pubmed",
           "label": "Case Reports",
           "term": "case reports[pt]",
-          "count": 2593918
+          "count": 2595180
         },
         {
           "id": "pt-letter",
           "db": "pubmed",
           "label": "Letter",
           "term": "letter[pt]",
-          "count": 1374608
+          "count": 1375632
         },
         {
           "id": "pt-comment",
           "db": "pubmed",
           "label": "Comment",
           "term": "comment[pt]",
-          "count": 1074665
+          "count": 1075360
         },
         {
           "id": "pt-trial",
           "db": "pubmed",
           "label": "Clinical Trial",
           "term": "clinical trial[pt]",
-          "count": 1065855
+          "count": 1066342
         },
         {
           "id": "pt-editorial",
           "db": "pubmed",
           "label": "Editorial",
           "term": "editorial[pt]",
-          "count": 784651
+          "count": 785322
         },
         {
           "id": "pt-rct",
           "db": "pubmed",
           "label": "Randomized Controlled Trial",
           "term": "randomized controlled trial[pt]",
-          "count": 676016
+          "count": 676406
         },
         {
           "id": "pt-historical",
           "db": "pubmed",
           "label": "Historical Article",
           "term": "historical article[pt]",
-          "count": 421454
+          "count": 421518
         },
         {
           "id": "pt-systematic",
           "db": "pubmed",
           "label": "Systematic Review",
           "term": "systematic review[pt]",
-          "count": 353929
+          "count": 354692
         },
         {
           "id": "pt-meta",
           "db": "pubmed",
           "label": "Meta-Analysis",
           "term": "meta-analysis[pt]",
-          "count": 248329
+          "count": 248842
         },
         {
           "id": "pt-biography",
           "db": "pubmed",
           "label": "Biography",
           "term": "biography[pt]",
-          "count": 219386
+          "count": 219403
         },
         {
           "id": "pt-erratum",
           "db": "pubmed",
           "label": "Published Erratum",
           "term": "published erratum[pt]",
-          "count": 217179
+          "count": 217846
         },
         {
           "id": "pt-preprint",
           "db": "pubmed",
           "label": "Preprint",
           "term": "preprint[pt]",
-          "count": 73604
+          "count": 74078
         },
         {
           "id": "pt-portrait",
@@ -488,21 +488,21 @@ export default {
           "db": "pubmed",
           "label": "Retracted Publication",
           "term": "retracted publication[pt]",
-          "count": 35907
+          "count": 36013
         },
         {
           "id": "pt-retraction",
           "db": "pubmed",
           "label": "Retraction Notice",
           "term": "retraction notice[pt]",
-          "count": 34646
+          "count": 34749
         },
         {
           "id": "pt-concern",
           "db": "pubmed",
           "label": "Expression of Concern",
           "term": "\"expression of concern\"[pt]",
-          "count": 4171
+          "count": 4194
         },
         {
           "id": "pt-duplicate",
@@ -523,56 +523,56 @@ export default {
           "db": "pubmed",
           "label": "English",
           "term": "english[la]",
-          "count": 36594525
+          "count": 36630274
         },
         {
           "id": "la-ger",
           "db": "pubmed",
           "label": "German",
           "term": "german[la]",
-          "count": 922142
+          "count": 922279
         },
         {
           "id": "la-fre",
           "db": "pubmed",
           "label": "French",
           "term": "french[la]",
-          "count": 781269
+          "count": 781451
         },
         {
           "id": "la-rus",
           "db": "pubmed",
           "label": "Russian",
           "term": "russian[la]",
-          "count": 709828
+          "count": 709854
         },
         {
           "id": "la-jpn",
           "db": "pubmed",
           "label": "Japanese",
           "term": "japanese[la]",
-          "count": 442185
+          "count": 442239
         },
         {
           "id": "la-spa",
           "db": "pubmed",
           "label": "Spanish",
           "term": "spanish[la]",
-          "count": 397174
+          "count": 397282
         },
         {
           "id": "la-chi",
           "db": "pubmed",
           "label": "Chinese",
           "term": "chinese[la]",
-          "count": 394124
+          "count": 394325
         },
         {
           "id": "la-ita",
           "db": "pubmed",
           "label": "Italian",
           "term": "italian[la]",
-          "count": 309679
+          "count": 309680
         },
         {
           "id": "la-pol",
@@ -586,14 +586,14 @@ export default {
           "db": "pubmed",
           "label": "Portuguese",
           "term": "portuguese[la]",
-          "count": 123729
+          "count": 123799
         },
         {
           "id": "la-dut",
           "db": "pubmed",
           "label": "Dutch",
           "term": "dutch[la]",
-          "count": 71353
+          "count": 71358
         },
         {
           "id": "la-cze",
@@ -607,35 +607,35 @@ export default {
           "db": "pubmed",
           "label": "Hungarian",
           "term": "hungarian[la]",
-          "count": 45924
+          "count": 45929
         },
         {
           "id": "la-swe",
           "db": "pubmed",
           "label": "Swedish",
           "term": "swedish[la]",
-          "count": 57090
+          "count": 57092
         },
         {
           "id": "la-dan",
           "db": "pubmed",
           "label": "Danish",
           "term": "danish[la]",
-          "count": 58000
+          "count": 58019
         },
         {
           "id": "la-tur",
           "db": "pubmed",
           "label": "Turkish",
           "term": "turkish[la]",
-          "count": 11645
+          "count": 11647
         },
         {
           "id": "la-kor",
           "db": "pubmed",
           "label": "Korean",
           "term": "korean[la]",
-          "count": 9518
+          "count": 9522
         },
         {
           "id": "la-lat",
@@ -656,98 +656,98 @@ export default {
           "db": "pubmed",
           "label": "Humans",
           "term": "humans[mh]",
-          "count": 23880947
+          "count": 23893306
         },
         {
           "id": "mh-mice",
           "db": "pubmed",
           "label": "Mice",
           "term": "mice[mh]",
-          "count": 2045525
+          "count": 2046670
         },
         {
           "id": "mh-rats",
           "db": "pubmed",
           "label": "Rats",
           "term": "rats[mh]",
-          "count": 1775620
+          "count": 1775958
         },
         {
           "id": "mh-dogs",
           "db": "pubmed",
           "label": "Dogs",
           "term": "dogs[mh]",
-          "count": 358718
+          "count": 358850
         },
         {
           "id": "mh-cattle",
           "db": "pubmed",
           "label": "Cattle",
           "term": "cattle[mh]",
-          "count": 394705
+          "count": 394794
         },
         {
           "id": "mh-swine",
           "db": "pubmed",
           "label": "Swine",
           "term": "swine[mh]",
-          "count": 264375
+          "count": 264470
         },
         {
           "id": "mh-rabbits",
           "db": "pubmed",
           "label": "Rabbits",
           "term": "rabbits[mh]",
-          "count": 354285
+          "count": 354322
         },
         {
           "id": "mh-ecoli",
           "db": "pubmed",
           "label": "Escherichia coli",
           "term": "\"escherichia coli\"[mh]",
-          "count": 329705
+          "count": 329834
         },
         {
           "id": "mh-yeast",
           "db": "pubmed",
           "label": "Saccharomyces cerevisiae",
           "term": "\"saccharomyces cerevisiae\"[mh]",
-          "count": 120820
+          "count": 120843
         },
         {
           "id": "mh-fly",
           "db": "pubmed",
           "label": "Drosophila",
           "term": "drosophila[mh]",
-          "count": 97629
+          "count": 97670
         },
         {
           "id": "mh-zebrafish",
           "db": "pubmed",
           "label": "Zebrafish",
           "term": "zebrafish[mh]",
-          "count": 51978
+          "count": 52015
         },
         {
           "id": "mh-arabidopsis",
           "db": "pubmed",
           "label": "Arabidopsis",
           "term": "arabidopsis[mh]",
-          "count": 74847
+          "count": 74866
         },
         {
           "id": "mh-worm",
           "db": "pubmed",
           "label": "Caenorhabditis elegans",
           "term": "\"caenorhabditis elegans\"[mh]",
-          "count": 31605
+          "count": 31626
         },
         {
           "id": "mh-macaque",
           "db": "pubmed",
           "label": "Macaca mulatta",
           "term": "\"macaca mulatta\"[mh]",
-          "count": 45772
+          "count": 45782
         }
       ]
     },
@@ -761,35 +761,35 @@ export default {
           "db": "pubmed",
           "label": "MEDLINE-indexed",
           "term": "medline[sb]",
-          "count": 33873295
+          "count": 33888682
         },
         {
           "id": "sb-abstract",
           "db": "pubmed",
           "label": "Has an abstract",
           "term": "hasabstract",
-          "count": 29810622
+          "count": 29842977
         },
         {
           "id": "sb-free",
           "db": "pubmed",
           "label": "Free full text",
           "term": "free full text[sb]",
-          "count": 15052145
+          "count": 15089661
         },
         {
           "id": "sb-pmc",
           "db": "pubmed",
           "label": "Linked to PMC",
           "term": "pubmed pmc[sb]",
-          "count": 11750316
+          "count": 11771013
         },
         {
           "id": "sb-covid",
           "db": "pubmed",
           "label": "Mentions COVID-19",
           "term": "covid-19",
-          "count": 525490
+          "count": 526009
         },
         {
           "id": "sb-pre1900",
@@ -817,7 +817,7 @@ export default {
           "db": "pmc",
           "label": "PMC open access articles",
           "term": "\"open access\"[filter]",
-          "count": 8425698
+          "count": 8444832
         }
       ]
     },
@@ -873,14 +873,14 @@ export default {
           "db": "gene",
           "label": "Live Gene records, all species",
           "term": "alive[prop]",
-          "count": 74628832
+          "count": 74869755
         },
         {
           "id": "gene-human",
           "db": "gene",
           "label": "Live human Gene records",
           "term": "9606[taxid] AND alive[prop]",
-          "count": 194062
+          "count": 194133
         },
         {
           "id": "gene-human-pc",
@@ -894,21 +894,21 @@ export default {
           "db": "taxonomy",
           "label": "Taxonomy nodes at species rank",
           "term": "species[rank]",
-          "count": 2515634
+          "count": 2518305
         },
         {
           "id": "tax-genus",
           "db": "taxonomy",
           "label": "Taxonomy nodes at genus rank",
           "term": "genus[rank]",
-          "count": 134260
+          "count": 134375
         },
         {
           "id": "sra-human",
           "db": "sra",
           "label": "Human SRA experiments",
           "term": "\"homo sapiens\"[orgn]",
-          "count": 7336573
+          "count": 7370964
         }
       ]
     },
@@ -922,35 +922,35 @@ export default {
           "db": "clinvar",
           "label": "Pathogenic",
           "term": "\"clinsig pathogenic\"[Properties]",
-          "count": 266883
+          "count": 266945
         },
         {
           "id": "cv-lpath",
           "db": "clinvar",
           "label": "Likely pathogenic",
           "term": "\"clinsig likely pathogenic\"[Properties]",
-          "count": 184184
+          "count": 184246
         },
         {
           "id": "cv-vus",
           "db": "clinvar",
           "label": "Uncertain significance",
           "term": "\"clinsig vus\"[Properties]",
-          "count": 2434797
+          "count": 2434828
         },
         {
           "id": "cv-lben",
           "db": "clinvar",
           "label": "Likely benign",
           "term": "\"clinsig likely benign\"[Properties]",
-          "count": 1233689
+          "count": 1233687
         },
         {
           "id": "cv-ben",
           "db": "clinvar",
           "label": "Benign",
           "term": "\"clinsig benign\"[Properties]",
-          "count": 282709
+          "count": 282712
         }
       ]
     },
@@ -964,35 +964,35 @@ export default {
           "db": "assembly",
           "label": "Complete genome",
           "term": "\"complete genome\"[Assembly Level]",
-          "count": 352194
+          "count": 352735
         },
         {
           "id": "asm-chromosome",
           "db": "assembly",
           "label": "Chromosome",
           "term": "chromosome[Assembly Level]",
-          "count": 53900
+          "count": 54038
         },
         {
           "id": "asm-scaffold",
           "db": "assembly",
           "label": "Scaffold",
           "term": "scaffold[Assembly Level]",
-          "count": 742347
+          "count": 814456
         },
         {
           "id": "asm-contig",
           "db": "assembly",
           "label": "Contig",
           "term": "contig[Assembly Level]",
-          "count": 3038815
+          "count": 3061807
         },
         {
           "id": "asm-refseq",
           "db": "assembly",
           "label": "Latest RefSeq assemblies",
           "term": "\"latest refseq\"[filter]",
-          "count": 576294
+          "count": 579553
         }
       ]
     },
@@ -1006,63 +1006,63 @@ export default {
           "db": "sra",
           "label": "Illumina",
           "term": "illumina[Platform]",
-          "count": 38495580
+          "count": 38765419
         },
         {
           "id": "sra-ont",
           "db": "sra",
           "label": "Oxford Nanopore",
           "term": "\"oxford nanopore\"[Platform]",
-          "count": 1133128
+          "count": 1138367
         },
         {
           "id": "sra-pacbio",
           "db": "sra",
           "label": "PacBio SMRT",
           "term": "\"pacbio smrt\"[Platform]",
-          "count": 945966
+          "count": 951321
         },
         {
           "id": "sra-ion",
           "db": "sra",
           "label": "Ion Torrent",
           "term": "\"ion torrent\"[Platform]",
-          "count": 554212
+          "count": 555126
         },
         {
           "id": "sra-454",
           "db": "sra",
           "label": "454 (LS454)",
           "term": "ls454[Platform]",
-          "count": 365127
+          "count": 365131
         },
         {
           "id": "sra-capillary",
           "db": "sra",
           "label": "Capillary",
           "term": "capillary[Platform]",
-          "count": 368669
+          "count": 368740
         },
         {
           "id": "sra-bgi",
           "db": "sra",
           "label": "BGISEQ / DNBSEQ",
           "term": "bgiseq[Platform]",
-          "count": 266584
+          "count": 267832
         },
         {
           "id": "sra-element",
           "db": "sra",
           "label": "Element",
           "term": "element[Platform]",
-          "count": 97376
+          "count": 98267
         },
         {
           "id": "sra-ultima",
           "db": "sra",
           "label": "Ultima",
           "term": "ultima[Platform]",
-          "count": 2652
+          "count": 2667
         }
       ]
     },
@@ -1076,49 +1076,49 @@ export default {
           "db": "sra",
           "label": "Amplicon",
           "term": "amplicon[Strategy]",
-          "count": 18545780
+          "count": 18709453
         },
         {
           "id": "sra-wgs",
           "db": "sra",
           "label": "WGS",
           "term": "wgs[Strategy]",
-          "count": 9383105
+          "count": 9435001
         },
         {
           "id": "sra-rnaseq",
           "db": "sra",
           "label": "RNA-Seq",
           "term": "\"rna seq\"[Strategy]",
-          "count": 7247218
+          "count": 7293007
         },
         {
           "id": "sra-wxs",
           "db": "sra",
           "label": "Whole exome (WXS)",
           "term": "wxs[Strategy]",
-          "count": 560633
+          "count": 561680
         },
         {
           "id": "sra-chip",
           "db": "sra",
           "label": "ChIP-Seq",
           "term": "\"chip seq\"[Strategy]",
-          "count": 415465
+          "count": 417460
         },
         {
           "id": "sra-bisulfite",
           "db": "sra",
           "label": "Bisulfite-Seq",
           "term": "\"bisulfite seq\"[Strategy]",
-          "count": 339161
+          "count": 339470
         },
         {
           "id": "sra-atac",
           "db": "sra",
           "label": "ATAC-seq",
           "term": "\"atac seq\"[Strategy]",
-          "count": 230596
+          "count": 231399
         }
       ]
     },
@@ -1139,42 +1139,42 @@ export default {
           "db": "clinvar",
           "label": "Reviewed by expert panel",
           "term": "\"reviewed by expert panel\"[RVST]",
-          "count": 23051
+          "count": 23111
         },
         {
           "id": "rv-multi",
           "db": "clinvar",
           "label": "Multiple submitters, no conflicts",
           "term": "\"criteria provided, multiple submitters, no conflicts\"[RVST]",
-          "count": 768279
+          "count": 768282
         },
         {
           "id": "rv-single",
           "db": "clinvar",
           "label": "Single submitter",
           "term": "\"criteria provided, single submitter\"[RVST]",
-          "count": 3352318
+          "count": 3352415
         },
         {
           "id": "rv-conflict",
           "db": "clinvar",
           "label": "Conflicting classifications",
           "term": "\"criteria provided, conflicting classifications\"[RVST]",
-          "count": 183959
+          "count": 183962
         },
         {
           "id": "rv-nocriteria",
           "db": "clinvar",
           "label": "No assertion criteria provided",
           "term": "\"no assertion criteria provided\"[RVST]",
-          "count": 136491
+          "count": 136492
         },
         {
           "id": "rv-noclass",
           "db": "clinvar",
           "label": "No classification provided",
           "term": "\"no classification provided\"[RVST]",
-          "count": 249528
+          "count": 249526
         }
       ]
     },
@@ -1188,56 +1188,56 @@ export default {
           "db": "clinvar",
           "label": "Single nucleotide variant",
           "term": "\"single nucleotide variant\"[VRTP]",
-          "count": 4297772
+          "count": 4297845
         },
         {
           "id": "vt-del",
           "db": "clinvar",
           "label": "Deletion",
           "term": "deletion[VRTP]",
-          "count": 197224
+          "count": 197270
         },
         {
           "id": "vt-dup",
           "db": "clinvar",
           "label": "Duplication",
           "term": "duplication[VRTP]",
-          "count": 86222
+          "count": 86245
         },
         {
           "id": "vt-micro",
           "db": "clinvar",
           "label": "Microsatellite",
           "term": "microsatellite[VRTP]",
-          "count": 41554
+          "count": 41558
         },
         {
           "id": "vt-gain",
           "db": "clinvar",
           "label": "Copy number gain",
           "term": "\"copy number gain\"[VRTP]",
-          "count": 25965
+          "count": 25970
         },
         {
           "id": "vt-loss",
           "db": "clinvar",
           "label": "Copy number loss",
           "term": "\"copy number loss\"[VRTP]",
-          "count": 24142
+          "count": 24150
         },
         {
           "id": "vt-indel",
           "db": "clinvar",
           "label": "Indel",
           "term": "indel[VRTP]",
-          "count": 21377
+          "count": 21379
         },
         {
           "id": "vt-ins",
           "db": "clinvar",
           "label": "Insertion",
           "term": "insertion[VRTP]",
-          "count": 16480
+          "count": 16482
         },
         {
           "id": "vt-inv",
@@ -1258,35 +1258,35 @@ export default {
           "db": "clinvar",
           "label": "Germline",
           "term": "germline[ORIG]",
-          "count": 4337386
+          "count": 4337443
         },
         {
           "id": "or-unknown",
           "db": "clinvar",
           "label": "Unknown",
           "term": "unknown[ORIG]",
-          "count": 268089
+          "count": 268169
         },
         {
           "id": "or-denovo",
           "db": "clinvar",
           "label": "De novo",
           "term": "\"de novo\"[ORIG]",
-          "count": 20660
+          "count": 20705
         },
         {
           "id": "or-inherited",
           "db": "clinvar",
           "label": "Inherited",
           "term": "inherited[ORIG]",
-          "count": 13554
+          "count": 13586
         },
         {
           "id": "or-maternal",
           "db": "clinvar",
           "label": "Maternal",
           "term": "maternal[ORIG]",
-          "count": 12749
+          "count": 12767
         },
         {
           "id": "or-somatic",
@@ -1300,7 +1300,7 @@ export default {
           "db": "clinvar",
           "label": "Paternal",
           "term": "paternal[ORIG]",
-          "count": 8745
+          "count": 8754
         }
       ]
     },
@@ -1314,28 +1314,28 @@ export default {
           "db": "pubmed",
           "label": "bioRxiv",
           "term": "\"biorxiv\"[ta]",
-          "count": 50519
+          "count": 50836
         },
         {
           "id": "pp-medrxiv",
           "db": "pubmed",
           "label": "medRxiv",
           "term": "\"medrxiv\"[ta]",
-          "count": 12318
+          "count": 12389
         },
         {
           "id": "pp-resq",
           "db": "pubmed",
           "label": "Research Square",
           "term": "\"res sq\"[ta]",
-          "count": 8184
+          "count": 8259
         },
         {
           "id": "pp-arxiv",
           "db": "pubmed",
           "label": "arXiv",
           "term": "\"arxiv\"[ta]",
-          "count": 2532
+          "count": 2543
         }
       ]
     }
@@ -1367,7 +1367,7 @@ export default {
         "Miller W"
       ],
       "authorCount": 5,
-      "citedBy": 41258
+      "citedBy": 41354
     },
     {
       "pmid": "9254694",
@@ -1381,7 +1381,7 @@ export default {
         "Schäffer AA"
       ],
       "authorCount": 7,
-      "citedBy": 28849
+      "citedBy": 28890
     },
     {
       "pmid": "8743683",
@@ -1409,7 +1409,7 @@ export default {
         "McCray AT"
       ],
       "authorCount": 3,
-      "citedBy": 386
+      "citedBy": 387
     },
     {
       "pmid": "10928714",
@@ -1421,7 +1421,7 @@ export default {
         "Lipscomb CE"
       ],
       "authorCount": 1,
-      "citedBy": 388
+      "citedBy": 389
     },
     {
       "pmid": "11125122",
@@ -1435,7 +1435,7 @@ export default {
         "Kholodov M"
       ],
       "authorCount": 7,
-      "citedBy": 4239
+      "citedBy": 4247
     },
     {
       "pmid": "11752295",
@@ -1449,7 +1449,7 @@ export default {
         "Lash AE"
       ],
       "authorCount": 3,
-      "citedBy": 8279
+      "citedBy": 8303
     },
     {
       "pmid": "15608248",
@@ -1491,7 +1491,7 @@ export default {
         "Riley GR"
       ],
       "authorCount": 7,
-      "citedBy": 2295
+      "citedBy": 2309
     },
     {
       "pmid": "26400175",
@@ -1505,7 +1505,7 @@ export default {
         "Bolton EE"
       ],
       "authorCount": 14,
-      "citedBy": 2060
+      "citedBy": 2078
     }
   ],
   "pubmed": {
@@ -1710,7 +1710,7 @@ export default {
       },
       {
         "year": 1974,
-        "count": 235131
+        "count": 235130
       },
       {
         "year": 1975,
@@ -1862,11 +1862,11 @@ export default {
       },
       {
         "year": 2012,
-        "count": 1090481
+        "count": 1090482
       },
       {
         "year": 2013,
-        "count": 1150052
+        "count": 1150054
       },
       {
         "year": 2014,
@@ -1874,51 +1874,51 @@ export default {
       },
       {
         "year": 2015,
-        "count": 1258051
+        "count": 1258050
       },
       {
         "year": 2016,
-        "count": 1285489
+        "count": 1285487
       },
       {
         "year": 2017,
-        "count": 1304356
+        "count": 1304351
       },
       {
         "year": 2018,
-        "count": 1351720
+        "count": 1351689
       },
       {
         "year": 2019,
-        "count": 1418986
+        "count": 1419021
       },
       {
         "year": 2020,
-        "count": 1641271
+        "count": 1641214
       },
       {
         "year": 2021,
-        "count": 1787565
+        "count": 1787601
       },
       {
         "year": 2022,
-        "count": 1783655
+        "count": 1783728
       },
       {
         "year": 2023,
-        "count": 1697613
+        "count": 1697627
       },
       {
         "year": 2024,
-        "count": 1740262
+        "count": 1740258
       },
       {
         "year": 2025,
-        "count": 1882636
+        "count": 1882650
       },
       {
         "year": 2026,
-        "count": 1773212
+        "count": 1809607
       }
     ]
   },
@@ -2176,7 +2176,7 @@ export default {
         },
         {
           "year": 2012,
-          "count": 114486
+          "count": 114487
         },
         {
           "year": 2013,
@@ -2196,11 +2196,11 @@ export default {
         },
         {
           "year": 2017,
-          "count": 151031
+          "count": 151030
         },
         {
           "year": 2018,
-          "count": 156716
+          "count": 156700
         },
         {
           "year": 2019,
@@ -2208,7 +2208,7 @@ export default {
         },
         {
           "year": 2020,
-          "count": 197256
+          "count": 197253
         },
         {
           "year": 2021,
@@ -2216,19 +2216,19 @@ export default {
         },
         {
           "year": 2022,
-          "count": 225111
+          "count": 225109
         },
         {
           "year": 2023,
-          "count": 216902
+          "count": 216903
         },
         {
           "year": 2024,
-          "count": 226667
+          "count": 226654
         },
         {
           "year": 2025,
-          "count": 247902
+          "count": 247906
         }
       ]
     },
@@ -2497,7 +2497,7 @@ export default {
         },
         {
           "year": 2015,
-          "count": 73686
+          "count": 73685
         },
         {
           "year": 2016,
@@ -2533,11 +2533,11 @@ export default {
         },
         {
           "year": 2024,
-          "count": 83327
+          "count": 83328
         },
         {
           "year": 2025,
-          "count": 79359
+          "count": 79369
         }
       ]
     },
@@ -2818,7 +2818,7 @@ export default {
         },
         {
           "year": 2018,
-          "count": 45866
+          "count": 45865
         },
         {
           "year": 2019,
@@ -2838,15 +2838,15 @@ export default {
         },
         {
           "year": 2023,
-          "count": 45152
+          "count": 45155
         },
         {
           "year": 2024,
-          "count": 48872
+          "count": 48867
         },
         {
           "year": 2025,
-          "count": 50295
+          "count": 50290
         }
       ]
     },
@@ -3127,7 +3127,7 @@ export default {
         },
         {
           "year": 2018,
-          "count": 54044
+          "count": 54043
         },
         {
           "year": 2019,
@@ -3147,15 +3147,15 @@ export default {
         },
         {
           "year": 2023,
-          "count": 42036
+          "count": 42080
         },
         {
           "year": 2024,
-          "count": 23879
+          "count": 24290
         },
         {
           "year": 2025,
-          "count": 10433
+          "count": 10439
         }
       ]
     },
@@ -3392,7 +3392,7 @@ export default {
         },
         {
           "year": 2007,
-          "count": 15924
+          "count": 15923
         },
         {
           "year": 2008,
@@ -3408,11 +3408,11 @@ export default {
         },
         {
           "year": 2011,
-          "count": 22375
+          "count": 22373
         },
         {
           "year": 2012,
-          "count": 23539
+          "count": 23538
         },
         {
           "year": 2013,
@@ -3436,7 +3436,7 @@ export default {
         },
         {
           "year": 2018,
-          "count": 33447
+          "count": 33446
         },
         {
           "year": 2019,
@@ -3448,11 +3448,11 @@ export default {
         },
         {
           "year": 2021,
-          "count": 41524
+          "count": 41523
         },
         {
           "year": 2022,
-          "count": 42026
+          "count": 42025
         },
         {
           "year": 2023,
@@ -3460,11 +3460,11 @@ export default {
         },
         {
           "year": 2024,
-          "count": 39502
+          "count": 39505
         },
         {
           "year": 2025,
-          "count": 36544
+          "count": 36542
         }
       ]
     },
@@ -3701,31 +3701,31 @@ export default {
         },
         {
           "year": 2007,
-          "count": 19064
+          "count": 19055
         },
         {
           "year": 2008,
-          "count": 19504
+          "count": 19502
         },
         {
           "year": 2009,
-          "count": 20566
+          "count": 20562
         },
         {
           "year": 2010,
-          "count": 22446
+          "count": 22443
         },
         {
           "year": 2011,
-          "count": 25280
+          "count": 25276
         },
         {
           "year": 2012,
-          "count": 27378
+          "count": 27375
         },
         {
           "year": 2013,
-          "count": 29577
+          "count": 29574
         },
         {
           "year": 2014,
@@ -3765,15 +3765,15 @@ export default {
         },
         {
           "year": 2023,
-          "count": 25620
+          "count": 25618
         },
         {
           "year": 2024,
-          "count": 27564
+          "count": 27561
         },
         {
           "year": 2025,
-          "count": 30914
+          "count": 30920
         }
       ]
     },
@@ -4082,7 +4082,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 26302
+          "count": 26312
         }
       ]
     },
@@ -4387,11 +4387,11 @@ export default {
         },
         {
           "year": 2024,
-          "count": 38094
+          "count": 38093
         },
         {
           "year": 2025,
-          "count": 43988
+          "count": 44000
         }
       ]
     },
@@ -4696,7 +4696,7 @@ export default {
         },
         {
           "year": 2024,
-          "count": 16057
+          "count": 16058
         },
         {
           "year": 2025,
@@ -4933,11 +4933,11 @@ export default {
         },
         {
           "year": 2006,
-          "count": 469
+          "count": 470
         },
         {
           "year": 2007,
-          "count": 499
+          "count": 500
         },
         {
           "year": 2008,
@@ -4949,67 +4949,67 @@ export default {
         },
         {
           "year": 2010,
-          "count": 732
+          "count": 733
         },
         {
           "year": 2011,
-          "count": 827
+          "count": 829
         },
         {
           "year": 2012,
-          "count": 915
+          "count": 916
         },
         {
           "year": 2013,
-          "count": 1059
+          "count": 1063
         },
         {
           "year": 2014,
-          "count": 1343
+          "count": 1350
         },
         {
           "year": 2015,
-          "count": 1414
+          "count": 1418
         },
         {
           "year": 2016,
-          "count": 1386
+          "count": 1390
         },
         {
           "year": 2017,
-          "count": 1853
+          "count": 1857
         },
         {
           "year": 2018,
-          "count": 2331
+          "count": 2341
         },
         {
           "year": 2019,
-          "count": 2850
+          "count": 2860
         },
         {
           "year": 2020,
-          "count": 3001
+          "count": 3005
         },
         {
           "year": 2021,
-          "count": 3860
+          "count": 3870
         },
         {
           "year": 2022,
-          "count": 7488
+          "count": 7496
         },
         {
           "year": 2023,
-          "count": 2455
+          "count": 2467
         },
         {
           "year": 2024,
-          "count": 2367
+          "count": 2381
         },
         {
           "year": 2025,
-          "count": 1124
+          "count": 1138
         }
       ]
     },
@@ -5242,7 +5242,7 @@ export default {
         },
         {
           "year": 2006,
-          "count": 141
+          "count": 140
         },
         {
           "year": 2007,
@@ -5298,7 +5298,7 @@ export default {
         },
         {
           "year": 2020,
-          "count": 1528
+          "count": 1529
         },
         {
           "year": 2021,
@@ -5306,7 +5306,7 @@ export default {
         },
         {
           "year": 2022,
-          "count": 2402
+          "count": 2403
         },
         {
           "year": 2023,
@@ -5314,7 +5314,7 @@ export default {
         },
         {
           "year": 2024,
-          "count": 4118
+          "count": 4117
         },
         {
           "year": 2025,
@@ -5328,7 +5328,7 @@ export default {
       "id": "meta",
       "label": "Meta-analysis",
       "term": "meta-analysis[pt]",
-      "total": 248329,
+      "total": 248842,
       "years": [
         {
           "year": 1985,
@@ -5492,7 +5492,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 26302
+          "count": 26312
         }
       ]
     },
@@ -5500,7 +5500,7 @@ export default {
       "id": "survival",
       "label": "Survival analysis",
       "term": "\"survival analysis\"[mh]",
-      "total": 361303,
+      "total": 361454,
       "years": [
         {
           "year": 1985,
@@ -5664,7 +5664,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 10786
+          "count": 10788
         }
       ]
     },
@@ -5672,7 +5672,7 @@ export default {
       "id": "cox",
       "label": "Proportional hazards",
       "term": "\"proportional hazards models\"[mh]",
-      "total": 102654,
+      "total": 102715,
       "years": [
         {
           "year": 1985,
@@ -5836,7 +5836,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 4906
+          "count": 4904
         }
       ]
     },
@@ -5844,7 +5844,7 @@ export default {
       "id": "logistic",
       "label": "Logistic models",
       "term": "\"logistic models\"[mh]",
-      "total": 164259,
+      "total": 164351,
       "years": [
         {
           "year": 1985,
@@ -6008,7 +6008,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 4830
+          "count": 4831
         }
       ]
     },
@@ -6016,7 +6016,7 @@ export default {
       "id": "bayes",
       "label": "Bayes theorem",
       "term": "\"bayes theorem\"[mh]",
-      "total": 62983,
+      "total": 63063,
       "years": [
         {
           "year": 1985,
@@ -6188,7 +6188,7 @@ export default {
       "id": "montecarlo",
       "label": "Monte Carlo",
       "term": "\"monte carlo method\"[mh]",
-      "total": 36596,
+      "total": 36633,
       "years": [
         {
           "year": 1985,
@@ -6360,7 +6360,7 @@ export default {
       "id": "propensity",
       "label": "Propensity score",
       "term": "\"propensity score\"[mh]",
-      "total": 24910,
+      "total": 24974,
       "years": [
         {
           "year": 1985,
@@ -6524,7 +6524,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 3983
+          "count": 3984
         }
       ]
     },
@@ -6532,7 +6532,7 @@ export default {
       "id": "mr",
       "label": "Mendelian randomization",
       "term": "\"mendelian randomization analysis\"[mh]",
-      "total": 14735,
+      "total": 14776,
       "years": [
         {
           "year": 1985,
@@ -6696,7 +6696,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 4315
+          "count": 4317
         }
       ]
     },
@@ -6704,7 +6704,7 @@ export default {
       "id": "ml",
       "label": "Machine learning",
       "term": "\"machine learning\"[mh]",
-      "total": 141867,
+      "total": 142390,
       "years": [
         {
           "year": 1985,
@@ -6868,7 +6868,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 33248
+          "count": 33249
         }
       ]
     },
@@ -6876,7 +6876,7 @@ export default {
       "id": "dl",
       "label": "Deep learning",
       "term": "\"deep learning\"[mh]",
-      "total": 50191,
+      "total": 50412,
       "years": [
         {
           "year": 1985,
@@ -7114,7 +7114,7 @@ export default {
         },
         {
           "year": 2015,
-          "count": 656498
+          "count": 656464
         },
         {
           "year": 2016,
@@ -7130,11 +7130,11 @@ export default {
         },
         {
           "year": 2019,
-          "count": 2121206
+          "count": 2121162
         },
         {
           "year": 2020,
-          "count": 3157354
+          "count": 3157324
         },
         {
           "year": 2021,
@@ -7146,7 +7146,7 @@ export default {
         },
         {
           "year": 2023,
-          "count": 5105608
+          "count": 5105656
         },
         {
           "year": 2024,
@@ -7154,7 +7154,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 5128422
+          "count": 5128735
         }
       ]
     },
@@ -7246,11 +7246,11 @@ export default {
         },
         {
           "year": 2020,
-          "count": 3327174
+          "count": 3327156
         },
         {
           "year": 2021,
-          "count": 6955886
+          "count": 6955741
         },
         {
           "year": 2022,
@@ -7258,7 +7258,7 @@ export default {
         },
         {
           "year": 2023,
-          "count": 6713007
+          "count": 6713005
         },
         {
           "year": 2024,
@@ -7378,7 +7378,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 680985
+          "count": 680983
         }
       ]
     },
@@ -7570,7 +7570,7 @@ export default {
         },
         {
           "year": 2017,
-          "count": 58571
+          "count": 58570
         },
         {
           "year": 2018,
@@ -7590,7 +7590,7 @@ export default {
         },
         {
           "year": 2022,
-          "count": 368122
+          "count": 368121
         },
         {
           "year": 2023,
@@ -7602,7 +7602,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 537520
+          "count": 537524
         }
       ]
     },
@@ -7838,31 +7838,31 @@ export default {
       "years": [
         {
           "year": 2000,
-          "count": 47260
+          "count": 47292
         },
         {
           "year": 2001,
-          "count": 49249
+          "count": 49273
         },
         {
           "year": 2002,
-          "count": 52549
+          "count": 52546
         },
         {
           "year": 2003,
-          "count": 57581
+          "count": 57628
         },
         {
           "year": 2004,
-          "count": 64503
+          "count": 64552
         },
         {
           "year": 2005,
-          "count": 75822
+          "count": 75955
         },
         {
           "year": 2006,
-          "count": 89583
+          "count": 89620
         },
         {
           "year": 2007,
@@ -7870,75 +7870,75 @@ export default {
         },
         {
           "year": 2008,
-          "count": 149574
+          "count": 149530
         },
         {
           "year": 2009,
-          "count": 182858
+          "count": 182848
         },
         {
           "year": 2010,
-          "count": 215768
+          "count": 215765
         },
         {
           "year": 2011,
-          "count": 254066
+          "count": 254153
         },
         {
           "year": 2012,
-          "count": 294065
+          "count": 294489
         },
         {
           "year": 2013,
-          "count": 339703
+          "count": 338405
         },
         {
           "year": 2014,
-          "count": 377616
+          "count": 375504
         },
         {
           "year": 2015,
-          "count": 412412
+          "count": 412422
         },
         {
           "year": 2016,
-          "count": 426533
+          "count": 426563
         },
         {
           "year": 2017,
-          "count": 470773
+          "count": 470823
         },
         {
           "year": 2018,
-          "count": 505035
+          "count": 505091
         },
         {
           "year": 2019,
-          "count": 560384
+          "count": 560508
         },
         {
           "year": 2020,
-          "count": 750126
+          "count": 749815
         },
         {
           "year": 2021,
-          "count": 882095
+          "count": 882007
         },
         {
           "year": 2022,
-          "count": 949714
+          "count": 948292
         },
         {
           "year": 2023,
-          "count": 867599
+          "count": 867024
         },
         {
           "year": 2024,
-          "count": 889554
+          "count": 890267
         },
         {
           "year": 2025,
-          "count": 1016038
+          "count": 1019806
         }
       ]
     },
@@ -8050,7 +8050,7 @@ export default {
         },
         {
           "year": 2025,
-          "count": 17694
+          "count": 17689
         }
       ]
     }
@@ -8065,19 +8065,19 @@ export default {
         },
         {
           "year": 1991,
-          "count": 50917
+          "count": 51003
         },
         {
           "year": 1992,
-          "count": 53921
+          "count": 54005
         },
         {
           "year": 1993,
-          "count": 55483
+          "count": 55583
         },
         {
           "year": 1994,
-          "count": 59560
+          "count": 59636
         },
         {
           "year": 1995,
@@ -8085,7 +8085,7 @@ export default {
         },
         {
           "year": 1996,
-          "count": 70078
+          "count": 70168
         },
         {
           "year": 1997,
@@ -8093,115 +8093,115 @@ export default {
         },
         {
           "year": 1998,
-          "count": 81297
+          "count": 81421
         },
         {
           "year": 1999,
-          "count": 85989
+          "count": 86106
         },
         {
           "year": 2000,
-          "count": 98769
+          "count": 98887
         },
         {
           "year": 2001,
-          "count": 99925
+          "count": 100044
         },
         {
           "year": 2002,
-          "count": 109193
+          "count": 109364
         },
         {
           "year": 2003,
-          "count": 120401
+          "count": 121218
         },
         {
           "year": 2004,
-          "count": 135780
+          "count": 136508
         },
         {
           "year": 2005,
-          "count": 150020
+          "count": 150778
         },
         {
           "year": 2006,
-          "count": 173099
+          "count": 173854
         },
         {
           "year": 2007,
-          "count": 197307
+          "count": 198105
         },
         {
           "year": 2008,
-          "count": 242355
+          "count": 243329
         },
         {
           "year": 2009,
-          "count": 281866
+          "count": 282539
         },
         {
           "year": 2010,
-          "count": 320547
+          "count": 321076
         },
         {
           "year": 2011,
-          "count": 364193
+          "count": 364861
         },
         {
           "year": 2012,
-          "count": 418372
+          "count": 419020
         },
         {
           "year": 2013,
-          "count": 466200
+          "count": 466804
         },
         {
           "year": 2014,
-          "count": 513595
+          "count": 514245
         },
         {
           "year": 2015,
-          "count": 557746
+          "count": 558351
         },
         {
           "year": 2016,
-          "count": 581124
+          "count": 581638
         },
         {
           "year": 2017,
-          "count": 619380
+          "count": 619788
         },
         {
           "year": 2018,
-          "count": 657684
+          "count": 658113
         },
         {
           "year": 2019,
-          "count": 711490
+          "count": 711825
         },
         {
           "year": 2020,
-          "count": 911860
+          "count": 911827
         },
         {
           "year": 2021,
-          "count": 1073854
+          "count": 1073884
         },
         {
           "year": 2022,
-          "count": 1139248
+          "count": 1139193
         },
         {
           "year": 2023,
-          "count": 1070301
+          "count": 1070363
         },
         {
           "year": 2024,
-          "count": 1091575
+          "count": 1091757
         },
         {
           "year": 2025,
-          "count": 1221044
+          "count": 1223213
         }
       ]
     },
@@ -8278,31 +8278,31 @@ export default {
         },
         {
           "year": 2007,
-          "count": 104742
+          "count": 104744
         },
         {
           "year": 2008,
-          "count": 152281
+          "count": 152282
         },
         {
           "year": 2009,
-          "count": 189753
+          "count": 189754
         },
         {
           "year": 2010,
-          "count": 224528
+          "count": 224532
         },
         {
           "year": 2011,
-          "count": 265687
+          "count": 265685
         },
         {
           "year": 2012,
-          "count": 311674
+          "count": 311673
         },
         {
           "year": 2013,
-          "count": 355057
+          "count": 355049
         },
         {
           "year": 2014,
@@ -8310,47 +8310,47 @@ export default {
         },
         {
           "year": 2015,
-          "count": 433499
+          "count": 433497
         },
         {
           "year": 2016,
-          "count": 457007
+          "count": 457021
         },
         {
           "year": 2017,
-          "count": 492651
+          "count": 492657
         },
         {
           "year": 2018,
-          "count": 529613
+          "count": 529622
         },
         {
           "year": 2019,
-          "count": 581711
+          "count": 581720
         },
         {
           "year": 2020,
-          "count": 769656
+          "count": 769381
         },
         {
           "year": 2021,
-          "count": 922466
+          "count": 922386
         },
         {
           "year": 2022,
-          "count": 989035
+          "count": 989000
         },
         {
           "year": 2023,
-          "count": 907493
+          "count": 907515
         },
         {
           "year": 2024,
-          "count": 915672
+          "count": 915786
         },
         {
           "year": 2025,
-          "count": 1046700
+          "count": 1048486
         }
       ]
     },
@@ -8471,7 +8471,7 @@ export default {
         },
         {
           "year": 2018,
-          "count": 15588
+          "count": 15589
         },
         {
           "year": 2019,
@@ -8479,15 +8479,15 @@ export default {
         },
         {
           "year": 2020,
-          "count": 19097
+          "count": 19107
         },
         {
           "year": 2021,
-          "count": 20662
+          "count": 20660
         },
         {
           "year": 2022,
-          "count": 20068
+          "count": 20069
         },
         {
           "year": 2023,
@@ -8495,11 +8495,11 @@ export default {
         },
         {
           "year": 2024,
-          "count": 22682
+          "count": 22683
         },
         {
           "year": 2025,
-          "count": 26450
+          "count": 26447
         }
       ]
     },
@@ -8659,15 +8659,15 @@ export default {
       "term": "china[ad]",
       "counts": {
         "2015": 146859,
-        "2025": 502429
+        "2025": 502412
       }
     },
     {
       "name": "United States",
       "term": "(usa[ad] OR \"united states\"[ad])",
       "counts": {
-        "2015": 226966,
-        "2025": 354072
+        "2015": 226967,
+        "2025": 354099
       }
     },
     {
@@ -8675,7 +8675,7 @@ export default {
       "term": "japan[ad]",
       "counts": {
         "2015": 59397,
-        "2025": 80692
+        "2025": 80693
       }
     },
     {
@@ -8683,7 +8683,7 @@ export default {
       "term": "germany[ad]",
       "counts": {
         "2015": 69041,
-        "2025": 92122
+        "2025": 92119
       }
     },
     {
@@ -8691,7 +8691,7 @@ export default {
       "term": "(\"united kingdom\"[ad] OR uk[ad] OR england[ad] OR scotland[ad] OR wales[ad])",
       "counts": {
         "2015": 99308,
-        "2025": 133319
+        "2025": 133315
       }
     },
     {
@@ -8699,7 +8699,7 @@ export default {
       "term": "india[ad]",
       "counts": {
         "2015": 41970,
-        "2025": 89603
+        "2025": 89610
       }
     },
     {
@@ -8707,7 +8707,7 @@ export default {
       "term": "italy[ad]",
       "counts": {
         "2015": 51702,
-        "2025": 81016
+        "2025": 81018
       }
     },
     {
@@ -8723,7 +8723,7 @@ export default {
       "term": "canada[ad]",
       "counts": {
         "2015": 48490,
-        "2025": 71910
+        "2025": 71912
       }
     },
     {
@@ -8731,7 +8731,7 @@ export default {
       "term": "france[ad]",
       "counts": {
         "2015": 48468,
-        "2025": 60261
+        "2025": 60264
       }
     },
     {
@@ -8739,7 +8739,7 @@ export default {
       "term": "spain[ad]",
       "counts": {
         "2015": 34892,
-        "2025": 58397
+        "2025": 58396
       }
     },
     {
@@ -8747,7 +8747,7 @@ export default {
       "term": "australia[ad]",
       "counts": {
         "2015": 45031,
-        "2025": 63868
+        "2025": 63869
       }
     },
     {
@@ -8755,7 +8755,7 @@ export default {
       "term": "brazil[ad]",
       "counts": {
         "2015": 26858,
-        "2025": 42637
+        "2025": 42641
       }
     },
     {
@@ -8763,7 +8763,7 @@ export default {
       "term": "iran[ad]",
       "counts": {
         "2015": 15858,
-        "2025": 32333
+        "2025": 32334
       }
     },
     {
@@ -8771,7 +8771,7 @@ export default {
       "term": "(turkey[ad] OR turkiye[ad])",
       "counts": {
         "2015": 20549,
-        "2025": 44789
+        "2025": 44793
       }
     },
     {
@@ -8787,7 +8787,7 @@ export default {
       "term": "\"saudi arabia\"[ad]",
       "counts": {
         "2015": 6903,
-        "2025": 29285
+        "2025": 29283
       }
     },
     {
@@ -8795,7 +8795,7 @@ export default {
       "term": "pakistan[ad]",
       "counts": {
         "2015": 3339,
-        "2025": 16691
+        "2025": 16690
       }
     },
     {
@@ -8811,7 +8811,7 @@ export default {
       "term": "switzerland[ad]",
       "counts": {
         "2015": 22295,
-        "2025": 35396
+        "2025": 35398
       }
     }
   ],
@@ -8829,7 +8829,7 @@ export default {
       "symbol": "TNF",
       "description": "tumor necrosis factor",
       "chromosome": "6",
-      "pubmed": 8289,
+      "pubmed": 8288,
       "clinvar": 36
     },
     {
@@ -8837,7 +8837,7 @@ export default {
       "symbol": "EGFR",
       "description": "epidermal growth factor receptor",
       "chromosome": "7",
-      "pubmed": 20322,
+      "pubmed": 20321,
       "clinvar": 4305
     },
     {
@@ -8885,7 +8885,7 @@ export default {
       "symbol": "ESR1",
       "description": "estrogen receptor 1",
       "chromosome": "6",
-      "pubmed": 5980,
+      "pubmed": 5979,
       "clinvar": 264
     },
     {
@@ -8893,7 +8893,7 @@ export default {
       "symbol": "AKT1",
       "description": "AKT serine/threonine kinase 1",
       "chromosome": "14",
-      "pubmed": 7382,
+      "pubmed": 7381,
       "clinvar": 1091
     },
     {
@@ -8949,7 +8949,7 @@ export default {
       "symbol": "MYC",
       "description": "MYC proto-oncogene, bHLH transcription factor",
       "chromosome": "8",
-      "pubmed": 5765,
+      "pubmed": 5764,
       "clinvar": 103
     },
     {
@@ -9830,7 +9830,7 @@ export default {
     "records": 668141021
   },
   "clinicaltrials": {
-    "dataTimestamp": "2026-11-27T10:00:05",
+    "dataTimestamp": "2026-12-04T10:00:05",
     "labels": {
       "OrgStudyIdType": {
         "NIH": "U.S. NIH Grant/Contract",
@@ -10222,9 +10222,9 @@ export default {
       "title": "Congenital Adrenal Hyperplasia: Calcium Channels as Therapeutic Targets",
       "posted": "1999-11-04"
     },
-    "total": 613799,
-    "averageBytes": 17328,
-    "medianBytes": 9892,
+    "total": 614857,
+    "averageBytes": 17332,
+    "medianBytes": 9896,
     "largest": [
       {
         "id": "NCT02723955",
@@ -10264,43 +10264,43 @@ export default {
         "top": [
           {
             "value": "COMPLETED",
-            "count": 336378
+            "count": 337236
           },
           {
             "value": "UNKNOWN",
-            "count": 98316
+            "count": 99626
           },
           {
             "value": "RECRUITING",
-            "count": 65480
+            "count": 64983
           },
           {
             "value": "TERMINATED",
-            "count": 34845
+            "count": 34919
           },
           {
             "value": "NOT_YET_RECRUITING",
-            "count": 30279
+            "count": 29837
           },
           {
             "value": "ACTIVE_NOT_RECRUITING",
-            "count": 22304
+            "count": 22110
           },
           {
             "value": "WITHDRAWN",
-            "count": 17057
+            "count": 17075
           },
           {
             "value": "ENROLLING_BY_INVITATION",
-            "count": 5315
+            "count": 5232
           },
           {
             "value": "SUSPENDED",
-            "count": 1756
+            "count": 1767
           },
           {
             "value": "WITHHELD",
-            "count": 990
+            "count": 991
           },
           {
             "value": "NO_LONGER_AVAILABLE",
@@ -10308,11 +10308,11 @@ export default {
           },
           {
             "value": "AVAILABLE",
-            "count": 251
+            "count": 252
           },
           {
             "value": "APPROVED_FOR_MARKETING",
-            "count": 245
+            "count": 246
           },
           {
             "value": "TEMPORARILY_NOT_AVAILABLE",
@@ -10322,215 +10322,215 @@ export default {
       },
       "StudyType": {
         "unique": 3,
-        "missing": 990,
+        "missing": 991,
         "top": [
           {
             "value": "INTERVENTIONAL",
-            "count": 468448
+            "count": 469241
           },
           {
             "value": "OBSERVATIONAL",
-            "count": 143282
+            "count": 143544
           },
           {
             "value": "EXPANDED_ACCESS",
-            "count": 1079
+            "count": 1081
           }
         ]
       },
       "Phase": {
         "unique": 6,
-        "missing": 145484,
+        "missing": 145750,
         "top": [
           {
             "value": "NA",
-            "count": 242533
+            "count": 243118
           },
           {
             "value": "PHASE2",
-            "count": 91207
+            "count": 91295
           },
           {
             "value": "PHASE1",
-            "count": 66453
+            "count": 66529
           },
           {
             "value": "PHASE3",
-            "count": 50315
+            "count": 50344
           },
           {
             "value": "PHASE4",
-            "count": 36179
+            "count": 36208
           },
           {
             "value": "EARLY_PHASE1",
-            "count": 6555
+            "count": 6565
           }
         ]
       },
       "LocationCountry": {
         "unique": 226,
-        "missing": 61320,
+        "missing": 61346,
         "top": [
           {
             "value": "United States",
-            "count": 197408
+            "count": 197591
           },
           {
             "value": "China",
-            "count": 55469
+            "count": 55628
           },
           {
             "value": "France",
-            "count": 43428
+            "count": 43482
           },
           {
             "value": "Canada",
-            "count": 32850
+            "count": 32892
           },
           {
             "value": "United Kingdom",
-            "count": 29231
+            "count": 29258
           },
           {
             "value": "Germany",
-            "count": 28811
+            "count": 28852
           },
           {
             "value": "Turkey (Türkiye)",
-            "count": 27588
+            "count": 27731
           },
           {
             "value": "Italy",
-            "count": 26562
+            "count": 26607
           },
           {
             "value": "Spain",
-            "count": 25946
+            "count": 26011
           },
           {
             "value": "Egypt",
-            "count": 17996
+            "count": 18057
           },
           {
             "value": "South Korea",
-            "count": 17960
+            "count": 17984
           },
           {
             "value": "Belgium",
-            "count": 15387
+            "count": 15409
           },
           {
             "value": "Netherlands",
-            "count": 15253
+            "count": 15276
           },
           {
             "value": "Taiwan",
-            "count": 13134
+            "count": 13157
           },
           {
             "value": "Denmark",
-            "count": 12875
+            "count": 12896
           },
           {
             "value": "Australia",
-            "count": 12644
+            "count": 12669
           },
           {
             "value": "Brazil",
-            "count": 11816
+            "count": 11843
           },
           {
             "value": "Poland",
-            "count": 11808
+            "count": 11838
           },
           {
             "value": "Switzerland",
-            "count": 10791
+            "count": 10807
           },
           {
             "value": "Israel",
-            "count": 10779
+            "count": 10796
           }
         ]
       },
       "InterventionType": {
         "unique": 11,
-        "missing": 62358,
+        "missing": 62489,
         "top": [
           {
             "value": "DRUG",
-            "count": 214981
+            "count": 215229
           },
           {
             "value": "OTHER",
-            "count": 126314
+            "count": 126545
           },
           {
             "value": "DEVICE",
-            "count": 77420
+            "count": 77584
           },
           {
             "value": "BEHAVIORAL",
-            "count": 66411
+            "count": 66582
           },
           {
             "value": "PROCEDURE",
-            "count": 61526
+            "count": 61670
           },
           {
             "value": "BIOLOGICAL",
-            "count": 30309
+            "count": 30347
           },
           {
             "value": "DIAGNOSTIC_TEST",
-            "count": 19937
+            "count": 19978
           },
           {
             "value": "DIETARY_SUPPLEMENT",
-            "count": 18590
+            "count": 18628
           },
           {
             "value": "RADIATION",
-            "count": 10849
+            "count": 10863
           },
           {
             "value": "COMBINATION_PRODUCT",
-            "count": 3493
+            "count": 3497
           },
           {
             "value": "GENETIC",
-            "count": 2903
+            "count": 2908
           }
         ]
       },
       "LeadSponsorClass": {
         "unique": 9,
-        "missing": 990,
+        "missing": 991,
         "top": [
           {
             "value": "OTHER",
-            "count": 439999
+            "count": 440858
           },
           {
             "value": "INDUSTRY",
-            "count": 134050
+            "count": 134196
           },
           {
             "value": "OTHER_GOV",
-            "count": 16466
+            "count": 16507
           },
           {
             "value": "NIH",
-            "count": 11601
+            "count": 11602
           },
           {
             "value": "NETWORK",
-            "count": 5078
+            "count": 5085
           },
           {
             "value": "FED",
-            "count": 4963
+            "count": 4966
           },
           {
             "value": "INDIV",
@@ -10548,61 +10548,61 @@ export default {
       },
       "Sex": {
         "unique": 3,
-        "missing": 1404,
+        "missing": 1406,
         "top": [
           {
             "value": "ALL",
-            "count": 528373
+            "count": 529275
           },
           {
             "value": "FEMALE",
-            "count": 59230
+            "count": 59346
           },
           {
             "value": "MALE",
-            "count": 24792
+            "count": 24830
           }
         ]
       },
       "Condition": {
-        "unique": 135876,
-        "missing": 1029,
+        "unique": 136076,
+        "missing": 1031,
         "top": [
           {
             "value": "Healthy",
-            "count": 11151
+            "count": 11161
           },
           {
             "value": "Breast Cancer",
-            "count": 9005
+            "count": 9016
           },
           {
             "value": "Obesity",
-            "count": 7673
+            "count": 7682
           },
           {
             "value": "Stroke",
-            "count": 5507
+            "count": 5519
           },
           {
             "value": "Hypertension",
-            "count": 4718
+            "count": 4723
           },
           {
             "value": "Pain",
-            "count": 4616
+            "count": 4619
           },
           {
             "value": "Depression",
-            "count": 4608
+            "count": 4610
           },
           {
             "value": "Prostate Cancer",
-            "count": 4530
+            "count": 4534
           },
           {
             "value": "Cancer",
-            "count": 4065
+            "count": 4069
           },
           {
             "value": "HIV Infections",
@@ -10610,129 +10610,129 @@ export default {
           },
           {
             "value": "Heart Failure",
-            "count": 3842
+            "count": 3850
           },
           {
             "value": "Coronary Artery Disease",
-            "count": 3817
+            "count": 3824
           },
           {
             "value": "Asthma",
-            "count": 3674
+            "count": 3677
           },
           {
             "value": "Colorectal Cancer",
-            "count": 3534
+            "count": 3537
           },
           {
             "value": "Anxiety",
-            "count": 3517
+            "count": 3531
           },
           {
             "value": "Diabetes Mellitus, Type 2",
-            "count": 3341
+            "count": 3342
           },
           {
             "value": "Lung Cancer",
-            "count": 3135
+            "count": 3137
           },
           {
             "value": "Cardiovascular Diseases",
-            "count": 3065
+            "count": 3067
           },
           {
             "value": "Diabetes",
-            "count": 3034
+            "count": 3036
           },
           {
             "value": "COVID-19",
-            "count": 2964
+            "count": 2965
           }
         ]
       },
       "DesignAllocation": {
         "unique": 3,
-        "missing": 151041,
+        "missing": 151306,
         "top": [
           {
             "value": "RANDOMIZED",
-            "count": 308508
+            "count": 309052
           },
           {
             "value": "NA",
-            "count": 105457
+            "count": 105630
           },
           {
             "value": "NON_RANDOMIZED",
-            "count": 48793
+            "count": 48869
           }
         ]
       },
       "DesignMasking": {
         "unique": 5,
-        "missing": 150777,
+        "missing": 151043,
         "top": [
           {
             "value": "NONE",
-            "count": 257038
+            "count": 257459
           },
           {
             "value": "SINGLE",
-            "count": 71463
+            "count": 71652
           },
           {
             "value": "DOUBLE",
-            "count": 62657
+            "count": 62755
           },
           {
             "value": "QUADRUPLE",
-            "count": 41358
+            "count": 41403
           },
           {
             "value": "TRIPLE",
-            "count": 30506
+            "count": 30545
           }
         ]
       },
       "DesignPrimaryPurpose": {
         "unique": 10,
-        "missing": 152150,
+        "missing": 152414,
         "top": [
           {
             "value": "TREATMENT",
-            "count": 297256
+            "count": 297736
           },
           {
             "value": "PREVENTION",
-            "count": 49403
+            "count": 49471
           },
           {
             "value": "OTHER",
-            "count": 27384
+            "count": 27458
           },
           {
             "value": "SUPPORTIVE_CARE",
-            "count": 27017
+            "count": 27088
           },
           {
             "value": "BASIC_SCIENCE",
-            "count": 22336
+            "count": 22379
           },
           {
             "value": "DIAGNOSTIC",
-            "count": 19741
+            "count": 19765
           },
           {
             "value": "HEALTH_SERVICES_RESEARCH",
-            "count": 12463
+            "count": 12487
           },
           {
             "value": "SCREENING",
-            "count": 4234
+            "count": 4239
           },
           {
             "value": "DEVICE_FEASIBILITY",
-            "count": 1642
+            "count": 1647
           },
           {
             "value": "ECT",
@@ -10742,54 +10742,54 @@ export default {
       },
       "DesignInterventionModel": {
         "unique": 5,
-        "missing": 151944,
+        "missing": 152209,
         "top": [
           {
             "value": "PARALLEL",
-            "count": 279803
+            "count": 280341
           },
           {
             "value": "SINGLE_GROUP",
-            "count": 125844
+            "count": 126023
           },
           {
             "value": "CROSSOVER",
-            "count": 36617
+            "count": 36659
           },
           {
             "value": "SEQUENTIAL",
-            "count": 13555
+            "count": 13584
           },
           {
             "value": "FACTORIAL",
-            "count": 6036
+            "count": 6041
           }
         ]
       },
       "EnrollmentType": {
         "unique": 2,
-        "missing": 17149,
+        "missing": 17152,
         "top": [
           {
             "value": "ACTUAL",
-            "count": 382471
+            "count": 383411
           },
           {
             "value": "ESTIMATED",
-            "count": 214179
+            "count": 214294
           }
         ]
       },
       "HealthyVolunteers": {
-        "missing": 15144,
-        "yes": 162352,
-        "no": 436303
+        "missing": 15161,
+        "yes": 162597,
+        "no": 437099
       },
       "EnrollmentCount": {
-        "missing": 7151,
+        "missing": 7154,
         "min": 0,
         "max": 188814085,
-        "mean": 5476.713683392662
+        "mean": 5470.547289733006
       }
     },
     "biggestEnrollment": {
@@ -10801,47 +10801,47 @@ export default {
       {
         "from": 0,
         "to": 0,
-        "count": 17017
+        "count": 17035
       },
       {
         "from": 1,
         "to": 20,
-        "count": 86923
+        "count": 87038
       },
       {
         "from": 21,
         "to": 50,
-        "count": 144022
+        "count": 144335
       },
       {
         "from": 51,
         "to": 100,
-        "count": 129959
+        "count": 130227
       },
       {
         "from": 101,
         "to": 500,
-        "count": 164485
+        "count": 164736
       },
       {
         "from": 501,
         "to": 1000,
-        "count": 29107
+        "count": 29143
       },
       {
         "from": 1001,
         "to": 10000,
-        "count": 29169
+        "count": 29210
       },
       {
         "from": 10001,
         "to": "MAX",
-        "count": 5966
+        "count": 5979
       }
     ],
-    "completedInterventional": 263279,
-    "completedInterventionalWithResults": 63315,
-    "withResults": 81215,
+    "completedInterventional": 263951,
+    "completedInterventionalWithResults": 63387,
+    "withResults": 81314,
     "timing": [
       {
         "year": 1999,
@@ -10970,7 +10970,7 @@ export default {
       },
       {
         "year": 2024,
-        "registered": 43668,
+        "registered": 43667,
         "results": 6829
       },
       {
@@ -10980,8 +10980,8 @@ export default {
       },
       {
         "year": 2026,
-        "registered": 49988,
-        "results": 5468
+        "registered": 51047,
+        "results": 5567
       }
     ]
   },
@@ -11244,8 +11244,8 @@ export default {
     "ics": [
       {
         "ic": "NCI",
-        "projects": 8879,
-        "dollars": 6659426861
+        "projects": 8877,
+        "dollars": 6659344820
       },
       {
         "ic": "NIAID",
@@ -11255,12 +11255,12 @@ export default {
       {
         "ic": "NIA",
         "projects": 4758,
-        "dollars": 4053081072
+        "dollars": 4053067837
       },
       {
         "ic": "NHLBI",
-        "projects": 6216,
-        "dollars": 3785416982
+        "projects": 6217,
+        "dollars": 3785638334
       },
       {
         "ic": "NIGMS",
@@ -11280,7 +11280,7 @@ export default {
       {
         "ic": "NIMH",
         "projects": 3162,
-        "dollars": 2074280914
+        "dollars": 2074276116
       },
       {
         "ic": "NIDA",
@@ -11290,7 +11290,7 @@ export default {
       {
         "ic": "NICHD",
         "projects": 3131,
-        "dollars": 1677587624
+        "dollars": 1677579788
       },
       {
         "ic": "OD",
@@ -11325,7 +11325,7 @@ export default {
       {
         "ic": "NIAAA",
         "projects": 1016,
-        "dollars": 518880954
+        "dollars": 518572184
       },
       {
         "ic": "NIDCD",
@@ -11371,18 +11371,18 @@ export default {
     "nihStates": [
       {
         "key": "CA",
-        "projects": 8330,
-        "dollars": 5246874644
+        "projects": 8329,
+        "dollars": 5247013955
       },
       {
         "key": "NY",
         "projects": 5679,
-        "dollars": 3499497316
+        "dollars": 3499484081
       },
       {
         "key": "MA",
         "projects": 5437,
-        "dollars": 3409481788
+        "dollars": 3409476990
       },
       {
         "key": "PA",
@@ -11402,7 +11402,7 @@ export default {
       {
         "key": "NC",
         "projects": 2577,
-        "dollars": 1715408483
+        "dollars": 1715400647
       },
       {
         "key": "WA",
@@ -11447,7 +11447,7 @@ export default {
       {
         "key": "GA",
         "projects": 1422,
-        "dollars": 790230283
+        "dollars": 789921513
       },
       {
         "key": "MN",
@@ -12138,11 +12138,11 @@ export default {
       },
       {
         "year": 2012,
-        "count": 944274
+        "count": 944275
       },
       {
         "year": 2013,
-        "count": 991292
+        "count": 991293
       },
       {
         "year": 2014,
@@ -12150,51 +12150,51 @@ export default {
       },
       {
         "year": 2015,
-        "count": 1081678
+        "count": 1081677
       },
       {
         "year": 2016,
-        "count": 1110671
+        "count": 1110669
       },
       {
         "year": 2017,
-        "count": 1135318
+        "count": 1135313
       },
       {
         "year": 2018,
-        "count": 1186969
+        "count": 1186938
       },
       {
         "year": 2019,
-        "count": 1248388
+        "count": 1248422
       },
       {
         "year": 2020,
-        "count": 1434693
+        "count": 1434639
       },
       {
         "year": 2021,
-        "count": 1582746
+        "count": 1582771
       },
       {
         "year": 2022,
-        "count": 1594307
+        "count": 1594387
       },
       {
         "year": 2023,
-        "count": 1517413
+        "count": 1517424
       },
       {
         "year": 2024,
-        "count": 1559763
+        "count": 1559767
       },
       {
         "year": 2025,
-        "count": 1687797
+        "count": 1687821
       },
       {
         "year": 2026,
-        "count": 1575792
+        "count": 1608214
       }
     ],
     "words": [
@@ -12261,7 +12261,7 @@ export default {
           },
           {
             "year": 2024,
-            "count": 9455
+            "count": 9454
           },
           {
             "year": 2025,
@@ -12269,7 +12269,7 @@ export default {
           },
           {
             "year": 2026,
-            "count": 1351
+            "count": 1365
           }
         ]
       },
@@ -12344,7 +12344,7 @@ export default {
           },
           {
             "year": 2026,
-            "count": 1029
+            "count": 1038
           }
         ]
       },
@@ -12415,11 +12415,11 @@ export default {
           },
           {
             "year": 2025,
-            "count": 73639
+            "count": 73641
           },
           {
             "year": 2026,
-            "count": 55861
+            "count": 56573
           }
         ]
       },
@@ -12486,15 +12486,15 @@ export default {
           },
           {
             "year": 2024,
-            "count": 15194
+            "count": 15192
           },
           {
             "year": 2025,
-            "count": 11878
+            "count": 11880
           },
           {
             "year": 2026,
-            "count": 5315
+            "count": 5376
           }
         ]
       },
@@ -12545,11 +12545,11 @@ export default {
           },
           {
             "year": 2020,
-            "count": 1030
+            "count": 1029
           },
           {
             "year": 2021,
-            "count": 1227
+            "count": 1228
           },
           {
             "year": 2022,
@@ -12569,7 +12569,7 @@ export default {
           },
           {
             "year": 2026,
-            "count": 2936
+            "count": 2983
           }
         ]
       },
@@ -12703,7 +12703,7 @@ export default {
           },
           {
             "year": 2022,
-            "count": 3609
+            "count": 3610
           },
           {
             "year": 2023,
@@ -12711,15 +12711,15 @@ export default {
           },
           {
             "year": 2024,
-            "count": 12705
+            "count": 12704
           },
           {
             "year": 2025,
-            "count": 20921
+            "count": 20920
           },
           {
             "year": 2026,
-            "count": 16201
+            "count": 16452
           }
         ]
       },
@@ -12774,11 +12774,11 @@ export default {
           },
           {
             "year": 2021,
-            "count": 1473
+            "count": 1472
           },
           {
             "year": 2022,
-            "count": 1623
+            "count": 1624
           },
           {
             "year": 2023,
@@ -12790,11 +12790,11 @@ export default {
           },
           {
             "year": 2025,
-            "count": 5070
+            "count": 5071
           },
           {
             "year": 2026,
-            "count": 3868
+            "count": 3920
           }
         ]
       }
@@ -12818,7 +12818,7 @@ export default {
         },
         {
           "year": 2013,
-          "count": 274738
+          "count": 274739
         },
         {
           "year": 2014,
@@ -12834,43 +12834,43 @@ export default {
         },
         {
           "year": 2017,
-          "count": 326812
+          "count": 326811
         },
         {
           "year": 2018,
-          "count": 340614
+          "count": 340613
         },
         {
           "year": 2019,
-          "count": 361026
+          "count": 361027
         },
         {
           "year": 2020,
-          "count": 435455
+          "count": 435425
         },
         {
           "year": 2021,
-          "count": 486875
+          "count": 486906
         },
         {
           "year": 2022,
-          "count": 480138
+          "count": 480139
         },
         {
           "year": 2023,
-          "count": 450027
+          "count": 450032
         },
         {
           "year": 2024,
-          "count": 457096
+          "count": 457092
         },
         {
           "year": 2025,
-          "count": 485797
+          "count": 485794
         },
         {
           "year": 2026,
-          "count": 431788
+          "count": 440082
         }
       ]
     }
@@ -13043,15 +13043,15 @@ export default {
       },
       {
         "year": 2016,
-        "count": 1011084
+        "count": 1011085
       },
       {
         "year": 2017,
-        "count": 1002627
+        "count": 1002628
       },
       {
         "year": 2018,
-        "count": 1020570
+        "count": 1020571
       },
       {
         "year": 2019,
@@ -13059,7 +13059,7 @@ export default {
       },
       {
         "year": 2020,
-        "count": 1193413
+        "count": 1193416
       },
       {
         "year": 2021,
@@ -13067,19 +13067,19 @@ export default {
       },
       {
         "year": 2022,
-        "count": 1222123
+        "count": 1222114
       },
       {
         "year": 2023,
-        "count": 1107823
+        "count": 1107818
       },
       {
         "year": 2024,
-        "count": 1112336
+        "count": 1112251
       },
       {
         "year": 2025,
-        "count": 1096659
+        "count": 1096928
       }
     ],
     "animals": [
@@ -13286,11 +13286,11 @@ export default {
           },
           {
             "year": 2024,
-            "count": 80639
+            "count": 80629
           },
           {
             "year": 2025,
-            "count": 94074
+            "count": 94094
           }
         ]
       },
@@ -13497,11 +13497,11 @@ export default {
           },
           {
             "year": 2024,
-            "count": 25321
+            "count": 25319
           },
           {
             "year": 2025,
-            "count": 27115
+            "count": 27127
           }
         ]
       },
@@ -14341,7 +14341,7 @@ export default {
           },
           {
             "year": 2024,
-            "count": 3712
+            "count": 3711
           },
           {
             "year": 2025,
@@ -14763,7 +14763,7 @@ export default {
           },
           {
             "year": 2024,
-            "count": 1438
+            "count": 1437
           },
           {
             "year": 2025,
@@ -15390,7 +15390,7 @@ export default {
           },
           {
             "year": 2022,
-            "count": 89264
+            "count": 89263
           },
           {
             "year": 2023,
@@ -15398,11 +15398,11 @@ export default {
           },
           {
             "year": 2024,
-            "count": 75480
+            "count": 75479
           },
           {
             "year": 2025,
-            "count": 74969
+            "count": 74986
           }
         ]
       },
@@ -15573,7 +15573,7 @@ export default {
           },
           {
             "year": 2015,
-            "count": 34737
+            "count": 34738
           },
           {
             "year": 2016,
@@ -15609,11 +15609,11 @@ export default {
           },
           {
             "year": 2024,
-            "count": 32636
+            "count": 32633
           },
           {
             "year": 2025,
-            "count": 36301
+            "count": 36324
           }
         ]
       }
@@ -15630,7 +15630,7 @@ export default {
           "term": "\"infant, newborn\"[mh]",
           "counts": {
             "2005": 13088,
-            "2025": 19575
+            "2025": 19579
           }
         },
         {
@@ -15639,7 +15639,7 @@ export default {
           "term": "infant[mh:noexp]",
           "counts": {
             "2005": 15865,
-            "2025": 28936
+            "2025": 28938
           }
         },
         {
@@ -15648,7 +15648,7 @@ export default {
           "term": "\"child, preschool\"[mh]",
           "counts": {
             "2005": 20693,
-            "2025": 39616
+            "2025": 39620
           }
         },
         {
@@ -15657,7 +15657,7 @@ export default {
           "term": "child[mh:noexp]",
           "counts": {
             "2005": 38501,
-            "2025": 67042
+            "2025": 67053
           }
         },
         {
@@ -15666,7 +15666,7 @@ export default {
           "term": "adolescent[mh]",
           "counts": {
             "2005": 48986,
-            "2025": 93137
+            "2025": 93164
           }
         },
         {
@@ -15675,7 +15675,7 @@ export default {
           "term": "\"young adult\"[mh]",
           "counts": {
             "2005": 645,
-            "2025": 115874
+            "2025": 115920
           }
         },
         {
@@ -15684,7 +15684,7 @@ export default {
           "term": "adult[mh:noexp]",
           "counts": {
             "2005": 130490,
-            "2025": 300147
+            "2025": 300249
           }
         },
         {
@@ -15693,7 +15693,7 @@ export default {
           "term": "\"middle aged\"[mh]",
           "counts": {
             "2005": 114455,
-            "2025": 298247
+            "2025": 298330
           }
         },
         {
@@ -15702,7 +15702,7 @@ export default {
           "term": "aged[mh:noexp]",
           "counts": {
             "2005": 83807,
-            "2025": 218937
+            "2025": 218997
           }
         },
         {
@@ -15711,7 +15711,7 @@ export default {
           "term": "\"aged, 80 and over\"[mh]",
           "counts": {
             "2005": 28214,
-            "2025": 61421
+            "2025": 61446
           }
         }
       ]
@@ -15808,15 +15808,15 @@ export default {
           },
           {
             "year": 2021,
-            "count": 133728
+            "count": 133729
           },
           {
             "year": 2022,
-            "count": 125817
+            "count": 125816
           },
           {
             "year": 2023,
-            "count": 85798
+            "count": 85801
           },
           {
             "year": 2024,
@@ -15824,7 +15824,7 @@ export default {
           },
           {
             "year": 2025,
-            "count": 39936
+            "count": 39940
           }
         ]
       },
@@ -16392,8 +16392,8 @@ export default {
       "title": "Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children.",
       "date": "1998 Feb 28",
       "retracted": 2010,
-      "citedBy": 506,
-      "after": 346
+      "citedBy": 510,
+      "after": 347
     },
     {
       "pmid": "14963337",
@@ -16437,8 +16437,8 @@ export default {
       "title": "RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial.",
       "date": "2020 Jul",
       "retracted": 2025,
-      "citedBy": 2654,
-      "after": 9
+      "citedBy": 2657,
+      "after": 10
     },
     {
       "pmid": "32356626",
@@ -16455,8 +16455,8 @@ export default {
       "title": "RETRACTED: Hydroxychloroquine or chloroquine with or without a macrolide for treatment of COVID-19: a multinational registry analysis.",
       "date": "2020 May 22",
       "retracted": 2020,
-      "citedBy": 462,
-      "after": 216
+      "citedBy": 463,
+      "after": 217
     }
   ],
   "classics": [
@@ -16466,7 +16466,7 @@ export default {
       "title": "Analysis of relative gene expression data using real-time quantitative PCR and the 2(-Delta Delta C(T)) Method.",
       "journal": "Methods",
       "date": "2001 Dec",
-      "citedBy": 89993
+      "citedBy": 90305
     },
     {
       "pmid": "5432063",
@@ -16474,7 +16474,7 @@ export default {
       "title": "Cleavage of structural proteins during the assembly of the head of bacteriophage T4.",
       "journal": "Nature",
       "date": "1970 Aug 15",
-      "citedBy": 58911
+      "citedBy": 58951
     },
     {
       "pmid": "14907713",
@@ -16482,7 +16482,7 @@ export default {
       "title": "Protein measurement with the Folin phenol reagent.",
       "journal": "J Biol Chem",
       "date": "1951 Nov",
-      "citedBy": 58820
+      "citedBy": 58870
     },
     {
       "pmid": "942051",
@@ -16490,7 +16490,7 @@ export default {
       "title": "A rapid and sensitive method for the quantitation of microgram quantities of protein utilizing the principle of protein-dye binding.",
       "journal": "Anal Biochem",
       "date": "1976 May 7",
-      "citedBy": 57571
+      "citedBy": 57685
     },
     {
       "pmid": "2231712",
@@ -16498,7 +16498,7 @@ export default {
       "title": "Basic local alignment search tool.",
       "journal": "J Mol Biol",
       "date": "1990 Oct 5",
-      "citedBy": 41258
+      "citedBy": 41354
     },
     {
       "pmid": "9254694",
@@ -16506,7 +16506,7 @@ export default {
       "title": "Gapped BLAST and PSI-BLAST: a new generation of protein database search programs.",
       "journal": "Nucleic Acids Res",
       "date": "1997 Sep 1",
-      "citedBy": 28849
+      "citedBy": 28890
     },
     {
       "pmid": "271968",
@@ -16514,7 +16514,7 @@ export default {
       "title": "DNA sequencing with chain-terminating inhibitors.",
       "journal": "Proc Natl Acad Sci U S A",
       "date": "1977 Dec",
-      "citedBy": 23887
+      "citedBy": 23900
     },
     {
       "pmid": "10592173",
@@ -16522,7 +16522,7 @@ export default {
       "title": "KEGG: kyoto encyclopedia of genes and genomes.",
       "journal": "Nucleic Acids Res",
       "date": "2000 Jan 1",
-      "citedBy": 22842
+      "citedBy": 22942
     },
     {
       "pmid": "7984417",
@@ -16530,7 +16530,7 @@ export default {
       "title": "CLUSTAL W: improving the sensitivity of progressive multiple sequence alignment through sequence weighting, position-specific gap penalties and weight matrix choice.",
       "journal": "Nucleic Acids Res",
       "date": "1994 Nov 11",
-      "citedBy": 19841
+      "citedBy": 19866
     },
     {
       "pmid": "3802833",
@@ -16538,7 +16538,7 @@ export default {
       "title": "Meta-analysis in clinical trials.",
       "journal": "Control Clin Trials",
       "date": "1986 Sep",
-      "citedBy": 17197
+      "citedBy": 17303
     },
     {
       "pmid": "2440339",
@@ -16546,7 +16546,7 @@ export default {
       "title": "Single-step method of RNA isolation by acid guanidinium thiocyanate-phenol-chloroform extraction.",
       "journal": "Anal Biochem",
       "date": "1987 Apr",
-      "citedBy": 14412
+      "citedBy": 14424
     },
     {
       "pmid": "2868172",
@@ -16554,7 +16554,7 @@ export default {
       "title": "Statistical methods for assessing agreement between two methods of clinical measurement.",
       "journal": "Lancet",
       "date": "1986 Feb 8",
-      "citedBy": 14513
+      "citedBy": 14578
     },
     {
       "pmid": "13428781",
@@ -16562,7 +16562,7 @@ export default {
       "title": "A simple method for the isolation and purification of total lipides from animal tissues.",
       "journal": "J Biol Chem",
       "date": "1957 May",
-      "citedBy": 14072
+      "citedBy": 14102
     }
   ],
   "extremes": {
@@ -16703,7 +16703,7 @@ export default {
         }
       ]
     },
-    "uncultured": 6857327,
+    "uncultured": 6859236,
     "stopword": {
       "word": "however",
       "count": 0,
@@ -16717,7 +16717,7 @@ export default {
       },
       "farFuture": {
         "year": 2090,
-        "count": 86
+        "count": 87
       },
       "earliest": {
         "id": "NCT03591926",
@@ -16747,53 +16747,53 @@ export default {
     }
   },
   "trialfate": {
-    "terminated": 30241,
+    "terminated": 30305,
     "stops": {
-      "total": 27259,
-      "industry": 9307,
-      "notSafety": 1169,
-      "unclassified": 6619,
+      "total": 27322,
+      "industry": 9327,
+      "notSafety": 1174,
+      "unclassified": 6636,
       "reasons": [
         {
           "id": "enrollment",
           "label": "Enrollment or accrual",
-          "count": 11424,
-          "industry": 2307
+          "count": 11446,
+          "industry": 2309
         },
         {
           "id": "business",
           "label": "Sponsor or business decision",
-          "count": 4426,
-          "industry": 3524
+          "count": 4444,
+          "industry": 3538
         },
         {
           "id": "funding",
           "label": "Funding",
-          "count": 2227,
+          "count": 2232,
           "industry": 172
         },
         {
           "id": "covid",
           "label": "COVID-19",
-          "count": 1503,
+          "count": 1506,
           "industry": 256
         },
         {
           "id": "investigator",
           "label": "Investigator left",
-          "count": 1447,
+          "count": 1451,
           "industry": 75
         },
         {
           "id": "efficacy",
           "label": "Futility or no efficacy",
-          "count": 1432,
-          "industry": 807
+          "count": 1437,
+          "industry": 809
         },
         {
           "id": "safety",
           "label": "Safety or toxicity",
-          "count": 842,
+          "count": 845,
           "industry": 382
         },
         {
@@ -16807,10 +16807,10 @@ export default {
     "lag": {
       "from": 2018,
       "to": 2022,
-      "n": 22720,
+      "n": 22733,
       "negative": 126,
       "median": 12.7,
-      "within12": 0.44705105633802816,
+      "within12": 0.44683939647208903,
       "peak": 11,
       "months": [
         193,
@@ -16823,7 +16823,7 @@ export default {
         355,
         507,
         779,
-        1151,
+        1152,
         5671,
         1468,
         993,
@@ -16834,9 +16834,9 @@ export default {
         485,
         391,
         360,
-        362,
+        363,
         366,
-        351,
+        352,
         327,
         276,
         225,
@@ -16845,10 +16845,10 @@ export default {
         205,
         216,
         191,
-        199,
+        200,
         184,
         234,
-        410,
+        411,
         182,
         126,
         123,
@@ -16861,19 +16861,19 @@ export default {
         76,
         64,
         67,
-        968
+        976
       ],
       "byClass": [
         {
           "cls": "OTHER",
-          "n": 11717,
-          "within12": 0.41973201331398824,
+          "n": 11725,
+          "within12": 0.4195309168443497,
           "median": 13.1
         },
         {
           "cls": "INDUSTRY",
-          "n": 9569,
-          "within12": 0.483122583342042,
+          "n": 9574,
+          "within12": 0.48287027365782326,
           "median": 12.2
         },
         {
