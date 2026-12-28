@@ -14773,7 +14773,7 @@ export default {
       },
       {
         "id": "yeast",
-        "label": "Baker’s yeast",
+        "label": "Baker's yeast",
         "term": "saccharomyces cerevisiae[mh]",
         "years": [
           {

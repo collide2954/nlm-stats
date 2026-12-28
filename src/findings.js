@@ -8,15 +8,13 @@ const fold = (n) => (n >= 10 ? `${Math.round(n)}` : `${Number(n.toFixed(1))}`);
 
 const entrez = (snap) => {
   const top = snap.entrez.reduce((a, b) => ((b.count ?? 0) > (a.count ?? 0) ? b : a));
-  return `${top.name} alone holds ${wordy(top.count)} records`;
+  return `${top.name} is the largest Entrez database, with ${wordy(top.count)} records`;
 };
 
 const pubmed = (snap) => {
   const done = snap.pubmed.years.filter((y) => y.year < year(snap));
   const peak = done.reduce((a, b) => (b.count > a.count ? b : a));
-  return peak.year === year(snap) - 1
-    ? `${peak.year} was PubMed’s biggest year yet: ${wordy(peak.count)} records`
-    : `PubMed’s biggest year was ${peak.year}: ${wordy(peak.count)} records`;
+  return `${peak.year} has more PubMed records than any other year, ${wordy(peak.count)}`;
 };
 
 const types = (snap) => {
@@ -35,9 +33,9 @@ const methods = (snap) => {
     const base = m.years.find((y) => y.year === last.year - 5);
     return { m, g: base && base.count >= 50 ? last.count / base.count : 0 };
   }).sort((a, b) => b.g - a.g);
-  if (growth[0].g >= 1.5) return `${growth[0].m.label} papers grew ${fold(growth[0].g)}-fold in five years`;
+  if (growth[0].g >= 1.5) return `PubMed records on ${growth[0].m.label} increased ${fold(growth[0].g)}-fold in five years`;
   const top = snap.methods.reduce((a, b) => (b.total > a.total ? b : a));
-  return `${top.label} leads with ${exact(top.total)} tagged papers`;
+  return `${top.label} has the most records, ${exact(top.total)}`;
 };
 
 const trials = (snap) => {
@@ -54,7 +52,7 @@ const design = (snap) => {
 const funding = (snap) => {
   const f = snap.funding;
   const intramural = f.detail.byMechanism.find((m) => m.key === 'Intramural Research')?.dollars ?? 0;
-  return `${pct(intramural / f.detail.dollars)} of NLM’s FY${f.detailFy} award dollars stay inside NLM`;
+  return `Intramural research receives ${pct(intramural / f.detail.dollars)} of NLM's FY${f.detailFy} award dollars`;
 };
 
 const ics = (snap) => {
@@ -66,16 +64,16 @@ const genbank = (snap) => {
   const orgs = snap.genbank.organisms;
   const human = orgs.findIndex((o) => o.species === 'Homo sapiens');
   const name = orgs[0].common ? orgs[0].common.charAt(0).toUpperCase() + orgs[0].common.slice(1) : orgs[0].species;
-  const lead = `${name} tops GenBank by bases`;
-  return human > 0 ? `${lead}. Humans rank ${ordinal(human + 1)}` : lead;
+  const lead = `${name} has the most bases in GenBank`;
+  return human > 0 ? `${lead}, and human is ${ordinal(human + 1)}` : lead;
 };
 
 const seqdata = (snap) => {
   const amplicon = item(snap, 'sra-strategy', 'sra-amplicon');
   const wgs = item(snap, 'sra-strategy', 'sra-wgs');
-  if (amplicon && wgs && amplicon.count > wgs.count) return 'Amplicon runs outnumber whole genomes in SRA';
+  if (amplicon && wgs && amplicon.count > wgs.count) return 'SRA has more amplicon experiments than whole-genome experiments';
   const top = snap.groups.find((g) => g.id === 'sra-strategy').items.reduce((a, b) => (b.count > a.count ? b : a));
-  return `${top.label} leads SRA library strategies`;
+  return `${top.label} is the most common library strategy in SRA`;
 };
 
 const papers = (snap) => {
@@ -83,7 +81,7 @@ const papers = (snap) => {
   return `The ${blast.date.slice(0, 4)} BLAST paper has ${exact(blast.citedBy)} citing records in PubMed`;
 };
 
-const history = (snap) => `${year(snap) - 1836} years from a $150 book budget`;
+const HISTORY = 'NLM dates its founding to 1836, the year of a first appropriation of $150 for books';
 
 const growth = (snap) => {
   const best = snap.growth.map((d) => {
@@ -103,20 +101,20 @@ const access = (snap) => {
 const geography = (snap) => {
   const yr = Math.max(...Object.keys(snap.countries[0].counts).map(Number));
   const top = snap.countries.reduce((a, b) => (b.counts[yr] > a.counts[yr] ? b : a));
-  return `Authors in ${top.name} appear on ${exact(top.counts[yr])} records dated ${yr}, the most of ${snap.countries.length} countries checked`;
+  return `Authors in ${top.name} appear on ${exact(top.counts[yr])} records dated ${yr}, the most of the ${snap.countries.length} countries shown`;
 };
 
 const states = (snap) => {
   const top = snap.funding.nihStates.filter((s) => US_TILES[s.key]).reduce((a, b) => (b.dollars > a.dollars ? b : a));
-  return `${US_TILES[top.key].name} draws the most NIH award dollars: $${compact(top.dollars)}`;
+  return `Organizations in ${US_TILES[top.key].name} receive the most NIH award dollars, $${compact(top.dollars)}`;
 };
 
 const genes = (snap) => {
   const top = snap.genes.reduce((a, b) => (b.pubmed > a.pubmed ? b : a));
-  return `${top.symbol} is linked to ${exact(top.pubmed)} PubMed records, the most of ${snap.genes.length} genes here`;
+  return `${top.symbol} is linked to ${exact(top.pubmed)} PubMed records, the most of the ${snap.genes.length} genes shown`;
 };
 
-const variants = (snap) => `${pct(item(snap, 'cv-review', 'rv-single').count / db(snap, 'clinvar').count)} of ClinVar records rest on a single submitter`;
+const variants = (snap) => `${pct(item(snap, 'cv-review', 'rv-single').count / db(snap, 'clinvar').count)} of ClinVar records come from a single submitter`;
 
 const at = (years, when) => years.find((y) => y.year === when)?.count ?? 0;
 
@@ -128,7 +126,7 @@ const vocab = (snap) => {
     const peak = w.years.filter((y) => y.year < v.partial).reduce((a, b) => (b.count / total(b.year) > a.count / total(a.year) ? b : a));
     return { w, peak, g: at(w.years, v.base) >= 50 ? peak.count / total(peak.year) / base : 0 };
   }).sort((a, b) => b.g - a.g)[0];
-  return `‘${best.w.label}’ appeared ${fold(best.g)} times as often in ${best.peak.year} abstracts as in ${v.base}`;
+  return `'${best.w.label}' appeared ${fold(best.g)} times as often in ${best.peak.year} abstracts as in ${v.base}`;
 };
 
 const zombies = (snap) => {
@@ -145,17 +143,17 @@ const classics = (snap) => {
   const list = classicCounts(snap);
   const blast = list.find((c) => c.pmid === '2231712');
   const top = list.reduce((a, b) => (b.citedBy > a.citedBy ? b : a));
-  if (!blast || top === blast) return `BLAST leads ${list.length} classic methods papers by citing records`;
+  if (!blast || top === blast) return `BLAST has the most citing records of the ${list.length} methods papers shown`;
   const [, rest] = top.label.split(', ');
   const born = rest.slice(-4);
-  return `A ${born} ${rest.slice(0, -5)} paper has ${fold(top.citedBy / blast.citedBy)} times BLAST’s citing records`;
+  return `A ${born} ${rest.slice(0, -5)} paper has ${fold(top.citedBy / blast.citedBy)} times BLAST's citing records`;
 };
 
 const extremes = (snap) => {
   const { fy, largest } = snap.extremes.awards;
   return largest.ic === 'NLM'
-    ? `NIH’s largest FY${fy} award line is NLM’s own: $${compact(largest.dollars)}`
-    : `NIH’s largest FY${fy} award line goes to ${largest.ic}: $${compact(largest.dollars)}`;
+    ? `The largest NIH award of FY${fy} is NLM's own, $${compact(largest.dollars)}`
+    : `The largest NIH award of FY${fy} is from ${largest.ic}, $${compact(largest.dollars)}`;
 };
 
 const subjects = (snap) => {
@@ -185,7 +183,7 @@ const stops = (snap) => {
   const s = snap.trialfate.stops;
   const top = s.reasons.reduce((a, b) => (b.count > a.count ? b : a));
   const what = top.id === 'enrollment' ? 'Slow enrollment' : top.label;
-  return `${what} ends ${pct(top.count / s.total)} of terminated trials that give a reason`;
+  return `${what} is the reason for ${pct(top.count / s.total)} of the terminated trials that state one`;
 };
 
 const lag = (snap) => {
@@ -208,7 +206,7 @@ export const findings = (snap) => ({
   genbank: genbank(snap),
   seqdata: seqdata(snap),
   papers: papers(snap),
-  history: history(snap),
+  history: HISTORY,
   ...(snap.growth ? { growth: growth(snap) } : {}),
   ...(snap.access ? { access: access(snap) } : {}),
   ...(snap.countries ? { geography: geography(snap) } : {}),

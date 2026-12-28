@@ -23,7 +23,7 @@ const open = async ({ width = 1280, height = 900, search = '', motion = 'reduce'
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: motion });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && !/net::ERR_FAILED|fonts\.g/.test(m.text()) && errors.push(m.text()));
+  page.on('console', (m) => m.type() === 'error' && !/net::ERR_FAILED/.test(m.text()) && errors.push(m.text()));
   await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
   await page.goto(`${base}${search}`);
   await page.waitForSelector('#entrez-chart [data-db]', { state: 'attached' });
@@ -53,18 +53,18 @@ before(async () => {
 });
 
 after(async () => {
-  await browser.close();
-  server.close();
+  await browser?.close();
+  server?.close();
 });
 
 test('loads without errors, leads with the PubMed total and states findings', async () => {
   const { page, errors } = await open();
   assert.match(await page.title(), /NLM/);
   const pubmed = snapshot.entrez.find((d) => d.db === 'pubmed').count;
-  assert.equal((await page.textContent('[data-hero="pubmed"]')).trim(), exact(pubmed));
+  assert.equal((await page.textContent('[data-stat="pubmed"]')).trim(), exact(pubmed));
   const f = findings(snapshot);
-  assert.equal((await page.textContent('#funding h2')).trim(), f.funding);
-  assert.equal((await page.textContent('#trials h2')).trim(), f.trials);
+  assert.equal((await page.textContent('[data-finding="funding"]')).trim(), `${f.funding}.`);
+  assert.equal((await page.textContent('[data-finding="trials"]')).trim(), `${f.trials}.`);
   assert.deepEqual(errors, []);
   await page.close();
 });
@@ -183,11 +183,9 @@ test('global filter narrows lists', async () => {
   await page.close();
 });
 
-test('oddities include snapshot-derived facts and shuffle', async () => {
+test('oddities include snapshot-derived facts', async () => {
   const { page } = await open();
   assert.equal(await page.locator('#oddities li').count(), ODDITIES.length + liveOddities(snapshot).length);
-  await page.click('#shuffle');
-  assert.equal(await page.locator('#oddities li.lit').count(), 1);
   await page.close();
 });
 
@@ -226,22 +224,27 @@ test('a lens in the URL is applied on load', async () => {
   await page.close();
 });
 
-test('theme toggle flips the color scheme', async () => {
+test('the page follows the color scheme of the system', async () => {
   const { page } = await open();
-  const initial = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  await page.click('#theme');
-  assert.notEqual(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), initial);
+  const paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.emulateMedia({ colorScheme: 'light' });
+  const light = await paper();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  assert.notEqual(await paper(), light);
   await page.close();
 });
 
-test('figures animate in when scrolled into view', async () => {
+test('figures are complete before they scroll into view', async () => {
   const { page } = await open({ motion: 'no-preference' });
-  assert.equal(await page.locator('#funding .fig.in').count(), 0);
+  const bars = () => page.$$eval('#funding .chart [data-k]', (marks) => marks.map((m) => {
+    const { width, height } = m.getBBox();
+    return [getComputedStyle(m).opacity, getComputedStyle(m).transform, width, height].join(' ');
+  }));
+  const early = await bars();
+  assert.ok(early.length > 10);
   await page.locator('#funding-chart').scrollIntoViewIfNeeded();
-  await page.waitForSelector('#funding .fig.in');
-  await page.locator('[data-hero="pubmed"]').scrollIntoViewIfNeeded();
-  const pubmed = snapshot.entrez.find((d) => d.db === 'pubmed').count;
-  await page.waitForFunction((v) => document.querySelector('[data-hero="pubmed"]').textContent.trim() === v, exact(pubmed));
+  await page.waitForTimeout(500);
+  assert.deepEqual(await bars(), early);
   await page.close();
 });
 
@@ -302,7 +305,7 @@ test('on desktop hover previews, click pins and Escape closes', async () => {
 test('database growth draws one panel per database', async () => {
   const { page } = await open();
   assert.equal(await page.locator('#growth-multiples .panel').count(), GROWTH.dbs.length);
-  assert.equal((await page.textContent('#growth h2')).trim(), findings(snapshot).growth);
+  assert.equal((await page.textContent('[data-finding="growth"]')).trim(), `${findings(snapshot).growth}.`);
   await page.close();
 });
 
@@ -370,8 +373,8 @@ for (const width of [320, 375, 414, 768, 1280]) {
 test('machine text shows the vocabulary curve and retracted papers still cited', async () => {
   const { page, errors } = await open();
   const f = findings(snapshot);
-  assert.equal((await page.textContent('#machine h2')).trim(), f.vocab);
-  assert.equal((await page.textContent('#machine h3')).trim(), f.zombies);
+  assert.equal((await page.textContent('[data-finding="vocab"]')).trim(), `${f.vocab}.`);
+  assert.equal((await page.textContent('[data-finding="zombies"]')).trim(), `${f.zombies}.`);
   assert.equal(await page.locator('#vocab-chart path.line').count(), VOCAB.words.length + 1);
   assert.equal(await page.locator('#zombie-chart [data-row]').count(), RETRACTED.length);
   assert.deepEqual(errors, []);
@@ -381,22 +384,22 @@ test('machine text shows the vocabulary curve and retracted papers still cited',
 test('who gets studied draws animals, sex, ages and outbreaks', async () => {
   const { page } = await open();
   const f = findings(snapshot);
-  assert.equal((await page.textContent('#subjects h2')).trim(), f.subjects);
+  assert.equal((await page.textContent('[data-finding="subjects"]')).trim(), `${f.subjects}.`);
   assert.equal(await page.locator('#animal-multiples .panel').count(), SUBJECTS.animals.list.length);
   assert.equal(await page.locator('#mice-rats path.line').count(), 2);
   assert.equal(await page.locator('#sex-chart path.line').count(), 2);
   assert.equal(await page.locator('#ages-chart [data-row]').count(), SUBJECTS.ages.list.length);
   assert.equal(await page.locator('#outbreak-multiples .panel').count(), SUBJECTS.outbreaks.list.length);
-  assert.equal((await page.textContent('[data-finding="sex"]')).trim(), f.sex);
-  assert.equal((await page.textContent('[data-finding="outbreaks"]')).trim(), f.outbreaks);
+  assert.equal((await page.textContent('[data-finding="sex"]')).trim(), `${f.sex}.`);
+  assert.equal((await page.textContent('[data-finding="outbreaks"]')).trim(), `${f.outbreaks}.`);
   await page.close();
 });
 
 test('why trials stop shows reasons, the results deadline pile-up and sponsors', async () => {
   const { page } = await open();
   const f = findings(snapshot);
-  assert.equal((await page.textContent('#stops h2')).trim(), f.stops);
-  assert.equal((await page.textContent('[data-finding="lag"]')).trim(), f.lag);
+  assert.equal((await page.textContent('[data-finding="stops"]')).trim(), `${f.stops}.`);
+  assert.equal((await page.textContent('[data-finding="lag"]')).trim(), `${f.lag}.`);
   assert.equal(await page.locator('#stop-chart [data-row]').count(), snapshot.trialfate.stops.reasons.length);
   assert.equal(await page.locator('#lag-chart [data-month]').count(), snapshot.trialfate.lag.months.length);
   assert.equal(await page.locator('#sponsor-lag [data-row]').count(), snapshot.trialfate.lag.byClass.length);
@@ -406,8 +409,8 @@ test('why trials stop shows reasons, the results deadline pile-up and sponsors',
 test('record extremes show cards, genes per chromosome and classic papers', async () => {
   const { page } = await open();
   const f = findings(snapshot);
-  assert.equal((await page.textContent('#extremes h2')).trim(), f.extremes);
-  assert.equal((await page.textContent('[data-finding="classics"]')).trim(), f.classics);
+  assert.equal((await page.textContent('[data-finding="extremes"]')).trim(), `${f.extremes}.`);
+  assert.equal((await page.textContent('[data-finding="classics"]')).trim(), `${f.classics}.`);
   assert.ok(await page.locator('#records > div').count() >= 6);
   assert.match(await page.textContent('#records'), new RegExp(exact(snapshot.extremes.protein.length)));
   assert.equal(await page.locator('#chrom-chart [data-chr]').count(), snapshot.extremes.genes.byChromosome.length);
@@ -499,7 +502,7 @@ test('captions carry the caveats a careful reader needs', async () => {
   const text = (sel) => page.textContent(sel);
   assert.match(await text('#papers .dek'), /may be incomplete/);
   assert.match(await text('#extremes figure:last-of-type figcaption'), /Cited by/);
-  assert.match(await text('#machine figure:last-of-type figcaption'), /not endorsing/);
+  assert.match(await text('#machine figure:last-of-type figcaption'), /not an endorsement/);
   assert.match(await text('#methods figcaption'), /automated in April 2022/);
   const gb = snapshot.genbank;
   const months = Math.round(doublingMonths(Date.parse(gb.firstRelease.date), gb.firstRelease.bases, Date.parse(gb.date), gb.traditional.bases));
@@ -518,10 +521,10 @@ const CHAPTERS = {
   literature: ['pubmed', 'types', 'facets', 'methods', 'subjects', 'access', 'machine', 'papers'],
   clinical: ['trials', 'stops'],
   money: ['funding', 'geography'],
-  reference: ['history', 'projects', 'odd', 'decoder', 'reference', 'sources'],
+  reference: ['history', 'projects', 'odd', 'decoder', 'reference', 'readme', 'sources'],
 };
 
-test('sections sit in five chapters with a reading guide up front', async () => {
+test('sections sit in five chapters, and the notes come before the sources', async () => {
   const { page } = await open();
   const layout = await page.evaluate(() => {
     const out = {};
@@ -571,7 +574,7 @@ test('the data behind the page can be downloaded and cited', async () => {
 test('shared links get a title, description and preview image', async () => {
   const { page } = await open();
   const meta = (sel) => page.getAttribute(sel, 'content');
-  assert.equal(await meta('meta[property="og:title"]'), 'NLM & NCBI in Numbers');
+  assert.equal(await meta('meta[property="og:title"]'), 'NLM and NCBI in numbers');
   assert.ok((await meta('meta[property="og:description"]')).length > 40);
   assert.equal(await meta('meta[property="og:url"]'), 'https://collide2954.github.io/nlm-stats/');
   const image = await meta('meta[property="og:image"]');

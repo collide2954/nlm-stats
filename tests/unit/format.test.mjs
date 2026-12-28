@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { exact, compact, pct } from '../../src/lib.js';
+import { exact, compact, pct, wordy } from '../../src/lib.js';
 
 test('exact groups thousands with commas', () => {
   assert.equal(exact(41379710), '41,379,710');
@@ -35,4 +35,9 @@ test('compact rolls up to the next unit instead of printing 1000K', () => {
   assert.equal(compact(999.6), '1K');
   assert.equal(compact(999_950_000), '1B');
   assert.equal(compact(999_400), '999.4K');
+});
+
+test('wordy names the next unit when a number rounds up to it', () => {
+  assert.equal(wordy(1_677_426_189), '1.68 billion');
+  assert.equal(wordy(999_999_999), '1 billion');
 });

@@ -40,13 +40,15 @@ test('longDate writes ClinicalTrials.gov dates out in words', () => {
   assert.equal(longDate('1900-01'), 'January 1900');
   assert.equal(longDate('2100-12-31'), '31 December 2100');
   assert.equal(longDate('1916-09-05'), '5 September 1916');
+  assert.equal(longDate('December 15 2026'), '15 December 2026');
+  assert.equal(longDate('November 9, 2026'), '9 November 2026');
 });
 
 test('liveOddities states contradictions and strange records from the snapshot', () => {
   const out = liveOddities(snap);
   const text = out.map((o) => o.text).join('\n');
-  assert.match(text, /“however”.*stopword/);
-  assert.match(text, /1,246 terminated trials say safety was not the reason\. 889 say it was\./);
+  assert.match(text, /"however".*stopword/);
+  assert.match(text, /1,246 terminated trials state that safety was not the reason, and 889 state that it was\./);
   assert.match(text, /NCT03591926.*January 1900.*2018/);
   assert.match(text, /86 studies plan to finish in 2090 or later.*NCT06739499.*31 December 2100/);
   assert.match(text, /228 NIH awards in FY2025 were for exactly \$1/);

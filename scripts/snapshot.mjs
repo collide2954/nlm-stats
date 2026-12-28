@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { eutilsUrl, retry } from '../src/lib.js';
 import {
@@ -29,6 +30,7 @@ import {
   retractionYears,
   geneExtremes,
 } from './parsers.mjs';
+import { pickSections, runSections } from './sections.mjs';
 
 const OUT = new URL('../src/snapshot.js', import.meta.url);
 const GBREL = 'https://ftp.ncbi.nlm.nih.gov/genbank/gbrel.txt';
@@ -66,7 +68,7 @@ const count = async (db, term) => {
     if (n !== null) return n;
     await sleep(1500);
   }
-  return null;
+  throw new Error(`No count for ${term} in ${db}`);
 };
 
 const step = (label) => process.stderr.write(`${label}\n`);
@@ -605,12 +607,8 @@ const SECTIONS = {
   trialfate: () => trialfate(now),
 };
 
-const only = process.argv.slice(2).filter((a) => SECTIONS[a]);
-const base = only.length ? (await import(`${OUT.href}?t=${now.getTime()}`)).default : {};
-const snapshot = { ...base, generated: now.toISOString() };
-for (const [key, build] of Object.entries(SECTIONS)) {
-  if (!only.length || only.includes(key)) snapshot[key] = await build();
-}
-
+const only = pickSections(SECTIONS, process.argv.slice(2));
+const previous = existsSync(OUT) ? (await import(`${OUT.href}?t=${now.getTime()}`)).default : {};
+const snapshot = await runSections(SECTIONS, { now, previous, only });
 await writeFile(OUT, toModule(snapshot));
 step(`wrote ${OUT.pathname}`);

@@ -55,7 +55,7 @@ const place = (node, pageX, pageY) => {
 export const tip = {
   show(lines, pageX, pageY, pinned = false) {
     const node = tipNode();
-    const close = pinned ? html('button', { type: 'button', class: 'tip-close', 'aria-label': 'Close' }, '×') : null;
+    const close = pinned ? html('button', { type: 'button', class: 'tip-close' }, 'Close') : null;
     close?.addEventListener('click', () => tip.hide());
     node.replaceChildren(...lines, close);
     node.hidden = false;
@@ -85,7 +85,7 @@ const installGlobal = () => {
   });
 };
 
-const tipLink = (href, text) => html('a', { href, target: '_blank', rel: 'noopener' }, `${text ?? 'Open the source'} ↗`);
+const tipLink = (href, text) => html('a', { href, target: '_blank', rel: 'noopener' }, text ?? 'Open the source');
 
 export const tipLines = (value, label, ...extra) => [
   html('b', {}, value),
@@ -187,6 +187,7 @@ const hover = (root, lookup, { axis, steps } = {}) => {
     showAt(cursor, tip.pinned);
   });
   root.addEventListener('focus', () => {
+    if (!root.matches(':focus-visible')) return;
     cursor = Math.max(cursor, 0);
     if (!tip.pinned) showAt(cursor, false);
   });
@@ -197,16 +198,8 @@ const hover = (root, lookup, { axis, steps } = {}) => {
 
 const widthOf = (mount) => Math.round(Math.min(Math.max(mount.clientWidth || 800, 280), 1120));
 
-const measureLines = (svg) => {
-  for (const path of svg.querySelectorAll('.line')) {
-    const len = Math.ceil(path.getTotalLength ? path.getTotalLength() : 2000);
-    path.style.setProperty('--len', `${len}`);
-  }
-};
-
 const mountSvg = (mount, svg, ...before) => {
   mount.replaceChildren(...before, svg);
-  measureLines(svg);
   return svg;
 };
 
@@ -249,7 +242,6 @@ export const columns = ({
       d: barPath(xAt(i), y(value(r)), bw, Math.max(0, H - B - y(value(r)))),
       [`data-${attr}`]: key(r),
       'data-k': i,
-      style: `--i:${i}`,
     })),
     overlay ? rows.map((r, i) => el('path', {
       class: 'bar2',
@@ -306,8 +298,8 @@ export const dotplot = ({
     const content = [
       el('rect', { class: 'row-hit', x: 0, y: -lay.rowH / 2, width: W, height: lay.rowH }),
       el('text', { class: 'lab', x: 0, y: lay.labelY }, r.label),
-      el('line', { class: 'stem', x1: L, x2: at(r.value), y1: lay.markY, y2: lay.markY, style: `--i:${i}` }),
-      el('circle', { class: `dot${r.hi ? ' hi' : ''}`, cx: at(r.value), cy: lay.markY, r: 4.5, style: `--i:${i}` }),
+      el('line', { class: 'stem', x1: L, x2: at(r.value), y1: lay.markY, y2: lay.markY }),
+      el('circle', { class: `dot${r.hi ? ' hi' : ''}`, cx: at(r.value), cy: lay.markY, r: 4.5 }),
       el('text', { x: at(r.value) + 9, y: lay.markY + 4 }, format(r.value)),
     ];
     return el('g', {
@@ -367,7 +359,7 @@ export const stackedArea = ({ mount, years, series, aria, format = exact }) => {
       el('line', { class: t === 0 ? 'base' : 'grid', x1: L, x2: W - R, y1: y(t), y2: y(t) }),
       el('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end' }, compact(t)))),
     layers.map((layer, i) => el('path', {
-      class: 'area', 'data-key': layer.key, d: area(layer.points), style: `fill:${series[i].color};--i:${i * 8}`,
+      class: 'area', 'data-key': layer.key, d: area(layer.points), style: `fill:${series[i].color}`,
     })),
     years.map((yr) => (yr % step === 0 ? el('text', { x: x(yr), y: H - 6, 'text-anchor': 'middle' }, yr) : null)),
     cross,
@@ -430,7 +422,6 @@ export const waffle = ({ mount, parts, aria, format = exact }) => {
       width: side - gap,
       height: side - gap,
       'data-k': k,
-      style: `--i:${n}`,
     })));
   hover(svg, (k) => {
     const p = parts[Number(k)];
@@ -451,10 +442,10 @@ export const treemap = ({ mount, items, height, aria, describe }) => {
   const H = height ?? Math.round(Math.min(460, Math.max(260, W * 0.5)));
   const rects = squarify(items, W, H);
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': aria },
-    rects.map((r, i) => el('g', {
+    rects.map((r) => el('g', {
       'data-ic': r.key, 'data-k': items.indexOf(items.find((it) => it.key === r.key)), class: r.hi ? 'me' : null,
     },
-    el('rect', { class: `tile${r.hi ? ' hi' : ''}`, x: r.x, y: r.y, width: Math.max(0, r.w), height: Math.max(0, r.h), style: `--i:${i * 3}` }),
+    el('rect', { class: `tile${r.hi ? ' hi' : ''}`, x: r.x, y: r.y, width: Math.max(0, r.w), height: Math.max(0, r.h) }),
     r.w > 46 && r.h > 22 ? el('text', { class: 'tile-lab', x: r.x + 7, y: r.y + 17 }, r.label) : null,
     r.w > 74 && r.h > 40 ? el('text', { class: 'tile-sub', x: r.x + 7, y: r.y + 33 }, r.sub) : null)));
   hover(svg, (k) => describe(items[Number(k)]));
@@ -557,7 +548,6 @@ export const timeline = ({ mount, events, people, projects, limits, onSelect, on
           cx: x(v),
           cy: e.org === 'NCBI' ? lanes.ncbi : lanes.nlm,
           r: on ? 7 : 5,
-          style: `--i:${i}`,
           visibility: visible(v) ? 'visible' : 'hidden',
         });
       }),
@@ -573,7 +563,6 @@ export const timeline = ({ mount, events, people, projects, limits, onSelect, on
           y: (p.org === 'NCBI' ? lanes.dirNcbi : lanes.dirNlm) - 7,
           width: Math.max(2, Math.abs(x1 - x0) - 2),
           height: 14,
-          style: `--i:${i * 4}`,
           visibility: p.to !== null && p.to < domain[0] ? 'hidden' : 'visible',
         });
       }),
@@ -587,7 +576,6 @@ export const timeline = ({ mount, events, people, projects, limits, onSelect, on
             'data-project': i,
             'data-k': `project:${i}`,
             d: `M${cx},${cy - 7}L${cx + 7},${cy}L${cx},${cy + 7}L${cx - 7},${cy}Z`,
-            style: `--i:${i * 4}`,
           }),
           span <= 70 ? el('text', { class: 'tl-lab', x: cx, y: cy + 22, 'text-anchor': 'middle' }, p.name) : null);
       }),
@@ -696,43 +684,6 @@ export const timeline = ({ mount, events, people, projects, limits, onSelect, on
   };
 };
 
-export const observeFigures = () => {
-  const figs = [...document.querySelectorAll('.fig')];
-  if (reduced() || !('IntersectionObserver' in window)) {
-    figs.forEach((f) => f.classList.add('in'));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    }
-  }, { threshold: 0.15 });
-  figs.forEach((f) => io.observe(f));
-};
-
-export const countUp = (node, value, format = exact) => {
-  if (reduced() || !('IntersectionObserver' in window)) {
-    node.textContent = format(value);
-    return;
-  }
-  node.textContent = format(0);
-  const io = new IntersectionObserver((entries) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    io.disconnect();
-    const t0 = performance.now();
-    const tick = (now) => {
-      const t = Math.min(1, (now - t0) / 1500);
-      node.textContent = format(Math.round(value * easeOut(t)));
-      if (t < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-  io.observe(node);
-};
-
 export const tileMap = ({ mount, tiles, values, describe, aria }) => {
   const W = widthOf(mount);
   const size = Math.floor(Math.min(W / 12, 72));
@@ -750,7 +701,7 @@ export const tileMap = ({ mount, tiles, values, describe, aria }) => {
       return el('g', { 'data-state': code, 'data-k': i },
         el('rect', {
           class: 'tile state', x: t.col * size, y: t.row * size, width: size - gap, height: size - gap,
-          style: `fill:color-mix(in srgb, var(--accent) ${Math.round(8 + p * 92)}%, var(--paper-2));--i:${i}`,
+          style: `fill:color-mix(in srgb, var(--accent) ${Math.round(8 + p * 92)}%, var(--paper-2))`,
         }),
         el('text', { class: `tile-code${p > 0.55 ? ' on' : ''}`, x: t.col * size + (size - gap) / 2, y: t.row * size + (size - gap) / 2 + 4, 'text-anchor': 'middle' }, code));
     }));
@@ -782,9 +733,9 @@ export const dumbbell = ({ mount, rows, years, describe, aria, format = compact 
       return el('g', { 'data-row': r.key, 'data-k': i },
         el('rect', { class: 'row-hit', x: 0, y: mid - rowH / 2, width: W, height: rowH }),
         el('text', { class: 'lab', x: 0, y: mid + lay.labelY }, r.label),
-        el('line', { class: 'stem', x1: x(r.a), x2: x(r.b), y1: y, y2: y, style: `--i:${i}` }),
-        el('circle', { class: 'dot then', cx: x(r.a), cy: y, r: 4, style: `--i:${i}` }),
-        el('circle', { class: 'dot hi', cx: x(r.b), cy: y, r: 4.5, style: `--i:${i}` }),
+        el('line', { class: 'stem', x1: x(r.a), x2: x(r.b), y1: y, y2: y }),
+        el('circle', { class: 'dot then', cx: x(r.a), cy: y, r: 4 }),
+        el('circle', { class: 'dot hi', cx: x(r.b), cy: y, r: 4.5 }),
         el('text', { x: Math.max(x(r.a), x(r.b)) + 9, y: y + 4 }, format(r.b)));
     })));
   hover(svg, (k) => describe(rows[Number(k)]));

@@ -408,7 +408,7 @@ export const SUBJECTS = {
       s('zebrafish', 'Zebrafish', 'zebrafish[mh]'),
       s('drosophila', 'Fruit flies', 'drosophila[mh]'),
       s('elegans', 'C. elegans', 'caenorhabditis elegans[mh]'),
-      s('yeast', 'Baker’s yeast', 'saccharomyces cerevisiae[mh]'),
+      s('yeast', "Baker's yeast", 'saccharomyces cerevisiae[mh]'),
       s('arabidopsis', 'Arabidopsis', 'arabidopsis[mh]'),
     ],
   },

@@ -36,8 +36,8 @@ export const pct = (ratio) => {
 const NCBI = 'https://www.ncbi.nlm.nih.gov';
 
 const REFSEQ = {
-  NC: ['RefSeq chromosome', 'nuccore', 'DNA', 'Chromosomes; linkage groups'],
-  AC: ['RefSeq chromosome (AC_)', 'nuccore', 'DNA', 'Chromosomes; linkage groups'],
+  NC: ['RefSeq chromosome', 'nuccore', 'DNA', 'Chromosomes and linkage groups'],
+  AC: ['RefSeq chromosome (AC_)', 'nuccore', 'DNA', 'Chromosomes and linkage groups'],
   NZ: ['RefSeq WGS genome', 'nuccore', 'DNA', 'Chromosomes and scaffolds, mostly prokaryotic genomes'],
   NT: ['RefSeq scaffold', 'nuccore', 'DNA', 'Scaffolds'],
   NW: ['RefSeq scaffold (NW_)', 'nuccore', 'DNA', 'Scaffolds'],
@@ -49,8 +49,8 @@ const REFSEQ = {
   NP: ['RefSeq protein', 'protein', 'protein', 'Proteins on NM_ transcripts ("known")'],
   AP: ['RefSeq protein (AP_)', 'protein', 'protein', 'Proteins on AC_ genomic accessions'],
   XP: ['RefSeq predicted protein', 'protein', 'protein', 'Proteins on XM_ transcripts ("model")'],
-  YP: ['RefSeq protein (YP_)', 'protein', 'protein', 'Proteins on genomic molecules with no transcript record'],
-  WP: ['RefSeq non-redundant protein', 'protein', 'protein', 'Non-redundant across strains and species; always version .1'],
+  YP: ['RefSeq protein (YP_)', 'protein', 'protein', 'Proteins on genomic molecules without a transcript record'],
+  WP: ['RefSeq non-redundant protein', 'protein', 'protein', 'Non-redundant across strains and species, always version .1'],
 };
 
 export const REFSEQ_PREFIXES = Object.entries(REFSEQ).map(([code, [type, , molecule, use]]) => ({
@@ -335,10 +335,10 @@ export const retry = async (fn, { tries = 3, wait = 1000 } = {}) => {
 };
 
 export const LENSES = [
-  { id: 'all', label: 'Everything', hint: 'Every section, for biomedical researchers' },
-  { id: 'bioinfo', label: 'Bioinformatics', hint: 'Databases, sequence data, APIs, identifiers' },
-  { id: 'stats', label: 'Biostatistics', hint: 'Literature counts, methods, trial design' },
-  { id: 'funding', label: 'Funding & time', hint: 'NIH dollars, release cadences, history' },
+  { id: 'all', label: 'All sections' },
+  { id: 'bioinfo', label: 'Bioinformatics' },
+  { id: 'stats', label: 'Biostatistics' },
+  { id: 'funding', label: 'Funding and history' },
 ];
 
 const LENS_IDS = new Set(LENSES.map((l) => l.id));
@@ -374,9 +374,18 @@ const itemCount = (snap, group, id) =>
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export const longDate = (text) => {
+  const named = /^([A-Z][a-z]+) (\d+),? (\d{4})$/.exec(text);
+  if (named) return `${named[2]} ${named[1]} ${named[3]}`;
   const [y, m, d] = text.split('-');
   const month = MONTHS[Number(m) - 1];
   return d ? `${Number(d)} ${month} ${y}` : `${month} ${y}`;
+};
+
+const longDay = (time) => longDate(time.slice(0, 10));
+
+export const dataDates = ({ generated, asOf = {} }) => {
+  const [first, last] = [Object.values(asOf).sort()[0] ?? generated, generated].map(longDay);
+  return first === last ? `Data as of ${last}` : `Data from ${first} to ${last}`;
 };
 
 const CT = 'https://clinicaltrials.gov';
@@ -387,19 +396,19 @@ export const liveOddities = (snap) => {
   const ex = snap.extremes;
   const stop = ex?.stopword;
   if (stop?.ignored) {
-    add(`Search PubMed for “${stop.word}” and you get ${exact(stop.count)} results. It is a stopword, dropped from every query.`,
+    add(`A PubMed search for "${stop.word}" finds ${exact(stop.count)} results, because PubMed drops the word from each query as a stopword.`,
       searchUrl('pubmed', stop.word));
   }
   const stops = snap.trialfate?.stops;
   const safety = stops?.reasons.find((r) => r.id === 'safety')?.count;
   if (stops && safety && stops.notSafety > safety) {
-    add(`${exact(stops.notSafety)} terminated trials say safety was not the reason. ${exact(safety)} say it was.`,
+    add(`${exact(stops.notSafety)} terminated trials state that safety was not the reason, and ${exact(safety)} state that it was.`,
       `${CT}/search?aggFilters=status:ter`);
   }
   const early = ex?.trials?.earliest;
   if (early && yearOf(early.date) < ex.trials.longAgo.year) {
     const status = (snap.clinicaltrials?.labels?.OverallStatus?.[early.status] ?? labelize(early.status)).toLowerCase();
-    add(`${early.id}, ${/^[aeiou]/.test(status) ? 'an' : 'a'} ${status} study, gives its start date as ${longDate(early.date)}. It was first posted in ${yearOf(early.posted)}.`,
+    add(`${early.id}, ${/^[aeiou]/.test(status) ? 'an' : 'a'} ${status} study, has a start date of ${longDate(early.date)}. It was first posted in ${yearOf(early.posted)}.`,
       `${CT}/study/${early.id}`);
   }
   const late = ex?.trials;
@@ -412,7 +421,7 @@ export const liveOddities = (snap) => {
     add(`${exact(awards.exactlyOne)} NIH awards in FY${awards.fy} were for exactly $1.`, 'https://reporter.nih.gov/');
   }
   if (ex?.uncultured) {
-    add(`${exact(ex.uncultured)} GenBank sequences come from “uncultured bacterium”: microbes known only from their DNA.`,
+    add(`${exact(ex.uncultured)} GenBank sequences have the organism name "uncultured bacterium", for microbes known only from their DNA.`,
       searchUrl('nuccore', '"uncultured bacterium"[orgn]'));
   }
   const ct = snap.clinicaltrials ?? {};
@@ -422,13 +431,13 @@ export const liveOddities = (snap) => {
   }
   const topCondition = ct.fields?.Condition?.top?.[0];
   if (topCondition?.value === 'Healthy') {
-    add(`"Healthy" is the most listed condition on ClinicalTrials.gov: ${exact(topCondition.count)} studies give it, word for word.`,
+    add(`"Healthy" is the most common condition on ClinicalTrials.gov, listed word for word by ${exact(topCondition.count)} studies.`,
       `${CT}/api/v2/stats/field/values?fields=Condition`);
   }
   const vus = itemCount(snap, 'clinvar', 'cv-vus');
   const path = itemCount(snap, 'clinvar', 'cv-path');
   if (vus && path && vus > path) {
-    add(`ClinVar holds ${(vus / path).toFixed(1)} variants of uncertain significance for every pathogenic one.`,
+    add(`ClinVar holds ${(vus / path).toFixed(1)} variants of uncertain significance for each pathogenic one.`,
       'https://www.ncbi.nlm.nih.gov/clinvar/');
   }
   return out;
@@ -545,11 +554,12 @@ export const panDomain = ([a, b], delta, limits) => clampSpan([a + delta, b + de
 const WORD_UNITS = [[1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']];
 
 export const wordy = (n) => {
-  const unit = WORD_UNITS.find(([size]) => n >= size);
-  if (!unit) return exact(n);
-  const v = n / unit[0];
+  const i = WORD_UNITS.findIndex(([size]) => n >= size);
+  if (i < 0) return exact(n);
+  const v = n / WORD_UNITS[i][0];
   const digits = v >= 100 ? 0 : v >= 10 ? 1 : 2;
-  return `${Number(v.toFixed(digits))} ${unit[1]}`;
+  const shown = Number(v.toFixed(digits));
+  return shown === 1000 && i > 0 ? `1 ${WORD_UNITS[i - 1][1]}` : `${shown} ${WORD_UNITS[i][1]}`;
 };
 
 export const easeOut = (t) => 1 - (1 - t) ** 3;

@@ -3,39 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NLM &amp; NCBI in Numbers</title>
-<meta name="description" content="What the National Library of Medicine and NCBI hold, what NIH pays for, and the odd corners in between. Exact counts from public APIs, rebuilt weekly.">
+<title>NLM and NCBI in numbers</title>
+<meta name="description" content="Counts from the public databases of the National Library of Medicine, NCBI, ClinicalTrials.gov and NIH RePORTER, updated every Sunday.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="NLM &amp; NCBI in Numbers">
-<meta property="og:description" content="What the National Library of Medicine and NCBI hold, what NIH pays for, and the odd corners in between. Exact counts from public APIs, rebuilt weekly.">
+<meta property="og:title" content="NLM and NCBI in numbers">
+<meta property="og:description" content="Counts from the public databases of the National Library of Medicine, NCBI, ClinicalTrials.gov and NIH RePORTER, updated every Sunday.">
 <meta property="og:url" content="https://collide2954.github.io/nlm-stats/">
 <meta property="og:image" content="https://collide2954.github.io/nlm-stats/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NLM &amp; NCBI in Numbers: a page of counts, money and oddities from the National Library of Medicine">
+<meta property="og:image:alt" content="The page NLM and NCBI in numbers, with its first counts and the chart of Entrez databases">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1ea'/%3E%3Crect x='6' y='18' width='4' height='8' fill='%231a1a1a'/%3E%3Crect x='14' y='12' width='4' height='14' fill='%231a1a1a'/%3E%3Crect x='22' y='6' width='4' height='20' fill='%23d93a1f'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='6' y='18' width='4' height='8' fill='%231a1a1a'/%3E%3Crect x='14' y='12' width='4' height='14' fill='%231a1a1a'/%3E%3Crect x='22' y='6' width='4' height='20' fill='%23c8321c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="src/styles.css">
-<script type="module" src="src/app.js"></script>
+<link rel="modulepreload" href="src/app.js">
+<link rel="modulepreload" href="src/snapshot.js">
+<script type="module" src="src/boot.js"></script>
 </head>
 <body>
 <header class="masthead">
   <div class="wrap mast">
-    <a class="wordmark" href="./">NLM<i>/</i>NCBI <em>in numbers</em></a>
+    <h1 class="wordmark"><a href="./">NLM and NCBI in numbers</a></h1>
     <p class="dateline" id="stamp"></p>
     <div class="controls">
-      <label class="filter"><span class="sr">Filter lists on this page</span><input id="q" type="search" placeholder="Filter: blast, 1956, retired" autocomplete="off"></label>
-      <button id="theme" type="button" class="textbtn" aria-label="Toggle dark mode">Dark</button>
+      <label class="filter"><span class="sr">Filter lists on this page</span><input id="q" type="search" placeholder="Filter by word or year" autocomplete="off"></label>
     </div>
   </div>
   <div class="wrap lensbar">
-    <span class="readas">Read as</span>
-    <div class="lenses" id="lenses" role="group" aria-label="Audience lens"></div>
-    <p class="lens-hint" id="lens-hint"></p>
+    <div class="lenses" id="lenses" role="group" aria-label="Show sections for"></div>
   </div>
 </header>
 
@@ -43,35 +39,42 @@
   <div class="wrap" id="jump"></div>
 </nav>
 
-<main>
-  <section class="lede wrap" id="lede" aria-label="Headline numbers">
-    <p class="kicker">The National Library of Medicine, counted</p>
-    <h1><span class="hero" data-hero="pubmed">0</span> <span class="hero-unit">citations in PubMed</span></h1>
-    <p class="standfirst" id="lede-text"></p>
-    <dl class="ticker" id="ticker"></dl>
+<main aria-busy="true">
+  <section class="lede wrap" id="lede" aria-label="Totals">
+    <p class="standfirst">Counts from the public databases of the National Library of Medicine (NLM), its National Center for Biotechnology Information (NCBI), ClinicalTrials.gov and NIH RePORTER, updated every Sunday.</p>
+    <dl class="ticker" id="ticker">
+      <div><dt>PubMed citations</dt><dd data-stat="pubmed"></dd></div>
+      <div><dt>Protein sequences</dt><dd data-stat="protein"></dd></div>
+      <div><dt>Reference SNPs</dt><dd data-stat="snp"></dd></div>
+      <div><dt>Nucleotide sequences</dt><dd data-stat="nuccore"></dd></div>
+      <div><dt>Chemical compounds</dt><dd data-stat="pccompound"></dd></div>
+      <div><dt>Gene records</dt><dd data-stat="gene"></dd></div>
+      <div><dt>BioSamples</dt><dd data-stat="biosample"></dd></div>
+      <div><dt>SRA experiments</dt><dd data-stat="sra"></dd></div>
+      <div><dt>PMC full-text articles</dt><dd data-stat="pmc"></dd></div>
+      <div><dt>Registered clinical studies</dt><dd data-stat="trials"></dd></div>
+      <div><dt>Taxonomy nodes</dt><dd data-stat="taxonomy"></dd></div>
+      <div><dt>NLM awards</dt><dd data-stat="awards"></dd></div>
+    </dl>
   </section>
 
-  <aside class="readme wrap" id="readme" aria-labelledby="readme-title">
-    <h2 class="readme-title" id="readme-title">How to read these numbers</h2>
-    <ul>
-      <li><b>Live queries.</b> Every count comes from a public API and is rebuilt each Sunday. Tap a mark for its numbers and, where there is one, the query behind it.</li>
-      <li><b>Records, not papers.</b> PubMed counts include reviews, letters, errata and comments as well as research papers.</li>
-      <li><b>MeSH moves.</b> Subject counts depend on indexing. A heading counts only from the year MeSH adds it, and MEDLINE indexing has been automated since April 2022.</li>
-      <li><b>Partial citations.</b> Citing records are PubMed’s “Cited by” links, which PubMed calls incomplete. Other citation indexes count more.</li>
-      <li><b>Awards, not budgets.</b> Dollars are award amounts NIH RePORTER lists for a fiscal year, not appropriations.</li>
-      <li><b>Trials and studies.</b> ClinicalTrials.gov also registers observational studies. “Trials” here means interventional studies.</li>
-      <li><b>Keyword sorting.</b> Reasons trials stop are sorted by keyword from free text, so they are approximate.</li>
-    </ul>
-  </aside>
+  <div class="skeleton wrap" id="skeleton" role="status">
+    <span class="sr">Loading</span>
+    <i class="sk-chapter"></i>
+    <i class="sk-title"></i>
+    <i class="sk-line"></i>
+    <i class="sk-line"></i>
+    <i class="sk-chart"></i>
+  </div>
+
+  <p class="wrap failed" id="none" role="status" hidden>No matches</p>
 
   <div class="chapter wrap" id="ch-collections" data-chapter="collections">
-    <p class="chapter-no">Part 1</p>
     <h2 class="chapter-title">Collections</h2>
-    <p class="chapter-dek">What NCBI holds, how fast it grows, and the biggest and smallest of it.</p>
   </div>
 
   <section class="story wrap" id="entrez" data-lens="bioinfo" data-nav="Entrez">
-    <header class="head"><p class="label">Entrez</p><h2 data-finding="entrez">Entrez databases</h2><p class="dek" id="entrez-dek"></p></header>
+    <header class="head"><h2>Entrez databases</h2><p class="dek"><span data-finding="entrez"></span> <span id="entrez-dek"></span></p></header>
     <figure class="fig">
       <div class="figtools" id="entrez-sort" role="group" aria-label="Sort databases">Sort by
         <button type="button" data-sort="count" aria-pressed="true">size</button>
@@ -84,7 +87,7 @@
   </section>
 
   <section class="story wrap" id="growth" data-lens="bioinfo funding" data-nav="Growth">
-    <header class="head"><p class="label">Database growth</p><h2 data-finding="growth">Database growth</h2><p class="dek" id="growth-dek"></p></header>
+    <header class="head"><h2>Database growth</h2><p class="dek"><span data-finding="growth"></span> <span id="growth-dek"></span></p></header>
     <figure class="fig">
       <div class="multiples" id="growth-multiples"></div>
       <figcaption>Records now in each database, counted by the year in its own date field, each on its own scale. Records later withdrawn are not counted. Source: E-utilities esearch.</figcaption>
@@ -92,7 +95,7 @@
   </section>
 
   <section class="story wrap" id="seqdata" data-lens="bioinfo" data-nav="Sequences">
-    <header class="head"><p class="label">Sequence data</p><h2 data-finding="genbank">GenBank</h2><p class="dek" id="gb-dek"></p></header>
+    <header class="head"><h2>Sequence data</h2><p class="dek"><span data-finding="genbank"></span> <span id="gb-dek"></span></p></header>
     <figure class="fig">
       <div class="chart" id="genbank-chart"></div>
       <figcaption>Bases in GenBank at each year's last release, log scale. Source: GenBank release notes.</figcaption>
@@ -107,7 +110,8 @@
         <figcaption>Bases by GenBank division in this release.</figcaption>
       </figure>
     </div>
-    <h3 class="subhead" data-finding="seqdata">SRA and assemblies</h3>
+    <h3 class="subhead">SRA and assemblies</h3>
+    <p class="dek"><span data-finding="seqdata"></span></p>
     <div class="trio">
       <figure class="fig"><div class="chart" id="sra-strategy-chart"></div><figcaption>SRA experiments by library strategy.</figcaption></figure>
       <figure class="fig"><div class="chart" id="sra-platform-chart"></div><figcaption>SRA experiments by platform.</figcaption></figure>
@@ -117,47 +121,47 @@
   </section>
 
   <section class="story wrap" id="variants" data-lens="bioinfo stats" data-nav="Variants">
-    <header class="head"><p class="label">Genes and variants</p><h2 data-finding="variants">Genes and variants</h2><p class="dek" id="variants-dek"></p></header>
+    <header class="head"><h2>Genes and variants</h2><p class="dek"><span data-finding="variants"></span> <span id="variants-dek"></span></p></header>
     <figure class="fig">
       <div class="chart" id="review-chart"></div>
-      <figcaption>ClinVar records by review status, the strength of evidence behind the classification. Source: ClinVar review status field.</figcaption>
+      <figcaption>ClinVar records by review status, which states how much evidence supports the classification. Source: ClinVar review status field.</figcaption>
     </figure>
     <div class="pair">
       <figure class="fig"><div class="chart" id="vtype-chart"></div><figcaption>ClinVar records by variation type, log scale.</figcaption></figure>
-      <figure class="fig"><div class="chart" id="origin-chart"></div><figcaption>ClinVar records by allele origin, log scale. A record can list several origins.</figcaption></figure>
+      <figure class="fig"><div class="chart" id="origin-chart"></div><figcaption>ClinVar records by allele origin, log scale. A record can list more than one origin.</figcaption></figure>
     </div>
-    <h3 class="subhead" data-finding="genes">Well-known genes</h3>
+    <h3 class="subhead">Well-known genes</h3>
+    <p class="dek"><span data-finding="genes"></span></p>
     <figure class="fig">
       <div class="chart" id="genes-chart"></div>
-      <figcaption>PubMed records linked from each human Gene record, log scale. ClinVar variant counts are in the popups. Source: E-utilities elink gene_pubmed.</figcaption>
+      <figcaption>PubMed records linked from each human Gene record, log scale. Source: E-utilities elink gene_pubmed.</figcaption>
     </figure>
   </section>
 
   <section class="story wrap" id="extremes" data-lens="bioinfo funding" data-nav="Extremes">
-    <header class="head"><p class="label">Record holders</p><h2 data-finding="extremes">Record holders</h2><p class="dek" id="extremes-dek"></p></header>
+    <header class="head"><h2>Largest and smallest records</h2><p class="dek"><span data-finding="extremes"></span> <span id="extremes-dek"></span></p></header>
     <dl class="records" id="records"></dl>
     <figure class="fig">
       <div class="chart" id="chrom-chart"></div>
       <figcaption id="chrom-caption"></figcaption>
     </figure>
-    <h3 class="subhead" data-finding="classics">Most cited methods</h3>
+    <h3 class="subhead">Most cited methods</h3>
+    <p class="dek"><span data-finding="classics"></span></p>
     <figure class="fig">
       <div class="chart" id="classics-chart"></div>
-      <figcaption>Citing records in PubMed’s “Cited by” links for classic methods papers, a partial count. Source: E-utilities elink pubmed_pubmed_citedin.</figcaption>
+      <figcaption>Citing records in PubMed's "Cited by" links for classic methods papers, a partial count. Source: E-utilities elink pubmed_pubmed_citedin.</figcaption>
     </figure>
   </section>
 
   <div class="chapter wrap" id="ch-literature" data-chapter="literature">
-    <p class="chapter-no">Part 2</p>
     <h2 class="chapter-title">Literature</h2>
-    <p class="chapter-dek">PubMed: what gets published, about whom, how openly, and how it gets cited.</p>
   </div>
 
   <section class="story wrap" id="pubmed" data-lens="stats" data-nav="PubMed">
-    <header class="head"><p class="label">PubMed</p><h2 data-finding="pubmed">PubMed by year</h2><p class="dek" id="pubmed-dek"></p></header>
+    <header class="head"><h2>PubMed records by year</h2><p class="dek"><span data-finding="pubmed"></span> <span id="pubmed-dek"></span></p></header>
     <figure class="fig">
       <div class="chart" id="pubmed-chart"></div>
-      <figcaption>Citations by publication year, 1945 onward. The current year is still filling. Source: E-utilities esearch.</figcaption>
+      <figcaption>Citations by publication year, 1945 onward. The current year is incomplete. Source: E-utilities esearch.</figcaption>
     </figure>
     <figure class="fig narrow">
       <div class="chart" id="eras-chart"></div>
@@ -166,28 +170,28 @@
   </section>
 
   <section class="story wrap" id="types" data-lens="stats" data-nav="Types">
-    <header class="head"><p class="label">Publication types</p><h2 data-finding="types">Publication types over time</h2><p class="dek">How the mix of what gets published has shifted since 1950.</p></header>
+    <header class="head"><h2>Publication types over time</h2><p class="dek"><span data-finding="types"></span></p></header>
     <figure class="fig">
       <div class="chart" id="types-chart"></div>
-      <figcaption>Five common publication types per year, stacked. Hover for the year's counts. Source: PubMed publication type tags.</figcaption>
+      <figcaption>Five common publication types per year, stacked. Source: PubMed publication type tags.</figcaption>
     </figure>
     <figure class="fig">
       <div class="multiples" id="types-multiples"></div>
-      <figcaption>Smaller types, each on its own scale. Preprints and retraction notices are recent tags.</figcaption>
+      <figcaption>Smaller types, each on its own scale. PubMed added the tags for preprints and retraction notices later than the others.</figcaption>
     </figure>
   </section>
 
   <section class="story wrap" id="facets" data-lens="stats" data-nav="Slices">
-    <header class="head"><p class="label">PubMed, sliced</p><h2 data-finding="facets">PubMed by type, language and organism</h2><p class="dek">Exact counts for one query each. Tap or click a row for the query and a link that runs it.</p></header>
+    <header class="head"><h2>PubMed by type, language and organism</h2><p class="dek"><span data-finding="facets"></span></p></header>
     <figure class="fig">
       <div class="tabs" role="tablist" id="facet-tabs"></div>
       <div role="tabpanel" id="facet-panel" class="chart"></div>
-      <figcaption>Log scale. One record can carry several tags. Source: E-utilities esearch.</figcaption>
+      <figcaption>Log scale. One record can carry more than one tag. Source: E-utilities esearch.</figcaption>
     </figure>
   </section>
 
   <section class="story wrap" id="methods" data-lens="stats" data-nav="Methods">
-    <header class="head"><p class="label">Statistical methods</p><h2 data-finding="methods">Statistical methods in PubMed</h2><p class="dek" id="methods-dek"></p></header>
+    <header class="head"><h2>Statistical methods in PubMed</h2><p class="dek"><span data-finding="methods"></span> <span id="methods-dek"></span></p></header>
     <figure class="fig">
       <ul class="sparks" id="methods-list"></ul>
       <figcaption>PubMed records tagged with each method per publication year, each on its own scale. MEDLINE indexing became automated in April 2022, so recent years may not compare cleanly with earlier ones. Source: MeSH terms and publication types.</figcaption>
@@ -195,7 +199,7 @@
   </section>
 
   <section class="story wrap" id="subjects" data-lens="stats" data-nav="Subjects">
-    <header class="head"><p class="label">Who gets studied</p><h2 data-finding="subjects">Who gets studied</h2><p class="dek" id="subjects-dek"></p></header>
+    <header class="head"><h2>Animals and people in MEDLINE</h2><p class="dek"><span data-finding="subjects"></span> <span id="subjects-dek"></span></p></header>
     <figure class="fig">
       <div class="chart" id="mice-rats"></div>
       <figcaption id="mice-caption"></figcaption>
@@ -204,7 +208,8 @@
       <div class="multiples" id="animal-multiples"></div>
       <figcaption>MEDLINE records per 10,000 indexed with each organism's MeSH heading, each panel on its own scale. A heading counts only from the year MeSH added it.</figcaption>
     </figure>
-    <h3 class="subhead" data-finding="sex">Women and men</h3>
+    <h3 class="subhead">Women and men</h3>
+    <p class="dek"><span data-finding="sex"></span></p>
     <div class="pair">
       <figure class="fig">
         <div class="chart" id="sex-chart"></div>
@@ -215,7 +220,8 @@
         <figcaption id="ages-caption"></figcaption>
       </figure>
     </div>
-    <h3 class="subhead" data-finding="outbreaks">Outbreaks</h3>
+    <h3 class="subhead">Outbreaks</h3>
+    <p class="dek"><span data-finding="outbreaks"></span></p>
     <figure class="fig">
       <div class="multiples" id="outbreak-multiples"></div>
       <figcaption>PubMed records mentioning each outbreak in the title or abstract, per 10,000 records that year, each panel on its own scale.</figcaption>
@@ -223,7 +229,7 @@
   </section>
 
   <section class="story wrap" id="access" data-lens="stats" data-nav="Access">
-    <header class="head"><p class="label">Access and integrity</p><h2 data-finding="access">Access and integrity</h2><p class="dek" id="access-dek"></p></header>
+    <header class="head"><h2>Free full text and retractions</h2><p class="dek"><span data-finding="access"></span> <span id="access-dek"></span></p></header>
     <figure class="fig">
       <div class="chart" id="access-chart"></div>
       <figcaption>Share of each year's PubMed records that are free to read, and that link to a PMC full text. Source: PubMed filters by publication year.</figcaption>
@@ -231,7 +237,7 @@
     <div class="pair">
       <figure class="fig">
         <div class="chart" id="integrity-chart"></div>
-        <figcaption>Retracted papers, retraction notices, errata and expressions of concern per 10,000 PubMed records, by publication year of the record. Recent years read low because retractions arrive years after publication.</figcaption>
+        <figcaption>Retracted papers, retraction notices, errata and expressions of concern per 10,000 PubMed records, by publication year of the record. Recent years are low because a retraction can follow years after publication.</figcaption>
       </figure>
       <figure class="fig">
         <div class="chart" id="preprints-chart"></div>
@@ -241,20 +247,21 @@
   </section>
 
   <section class="story wrap" id="machine" data-lens="bioinfo stats" data-nav="AI text">
-    <header class="head"><p class="label">Machine text</p><h2 data-finding="vocab">Machine text</h2><p class="dek" id="machine-dek"></p></header>
+    <header class="head"><h2>Vocabulary of language models</h2><p class="dek"><span data-finding="vocab"></span> <span id="machine-dek"></span></p></header>
     <figure class="fig">
       <div class="chart" id="vocab-chart"></div>
       <figcaption id="vocab-caption"></figcaption>
     </figure>
-    <h3 class="subhead" data-finding="zombies">Retracted, still cited</h3>
+    <h3 class="subhead">Citations after retraction</h3>
+    <p class="dek"><span data-finding="zombies"></span></p>
     <figure class="fig">
       <div class="chart" id="zombie-chart"></div>
-      <figcaption>Citing records in PubMed dated after the year of each paper's latest retraction notice. Citing is not endorsing: some of these papers discuss the retraction itself. Source: E-utilities efetch and elink pubmed_pubmed_citedin.</figcaption>
+      <figcaption>Citing records in PubMed dated after the year of each paper's latest retraction notice. Some of the citing papers discuss the retraction, so a citation is not an endorsement. Source: E-utilities efetch and elink pubmed_pubmed_citedin.</figcaption>
     </figure>
   </section>
 
   <section class="story wrap" id="papers" data-lens="bioinfo stats" data-nav="Papers">
-    <header class="head"><p class="label">Landmark papers</p><h2 data-finding="papers">Landmark papers</h2><p class="dek">PubMed’s “Cited by” links for each paper. PubMed builds them from publisher and NCBI data and says the list may be incomplete, so these counts run well below Web of Science or Google Scholar.</p></header>
+    <header class="head"><h2>Landmark papers</h2><p class="dek"><span data-finding="papers"></span> These are PubMed's "Cited by" links, built from publisher and NCBI data. PubMed says that the list may be incomplete, and its counts are well below those of Web of Science and Google Scholar.</p></header>
     <figure class="fig">
       <div class="chart" id="papers-chart"></div>
       <figcaption>Citing records, log scale. Source: E-utilities elink, pubmed_pubmed_citedin.</figcaption>
@@ -266,17 +273,15 @@
   </section>
 
   <div class="chapter wrap" id="ch-clinical" data-chapter="clinical">
-    <p class="chapter-no">Part 3</p>
     <h2 class="chapter-title">Clinical research</h2>
-    <p class="chapter-dek">ClinicalTrials.gov: what is registered, what reports results, and why trials stop.</p>
   </div>
 
   <section class="story wrap" id="trials" data-lens="stats funding" data-nav="Trials">
-    <header class="head"><p class="label">ClinicalTrials.gov</p><h2 data-finding="trials">ClinicalTrials.gov</h2><p class="dek" id="ct-dek"></p></header>
+    <header class="head"><h2>ClinicalTrials.gov</h2><p class="dek"><span data-finding="trials"></span> <span id="ct-dek"></span></p></header>
     <div class="pair">
       <figure class="fig">
         <div class="chart" id="results-waffle"></div>
-        <figcaption>Completed interventional studies, by whether results are posted. Only applicable clinical trials must post results, so this is not a compliance rate. Each square is 1%.</figcaption>
+        <figcaption>Completed interventional studies with and without posted results. The law asks for results from applicable clinical trials only, so this share does not measure compliance. Each square is 1%.</figcaption>
       </figure>
       <figure class="fig">
         <div class="chart" id="masking-waffle"></div>
@@ -300,12 +305,13 @@
   </section>
 
   <section class="story wrap" id="stops" data-lens="stats funding" data-nav="Stops">
-    <header class="head"><p class="label">Why trials stop</p><h2 data-finding="stops">Why trials stop</h2><p class="dek" id="stops-dek"></p></header>
+    <header class="head"><h2>Terminated trials</h2><p class="dek"><span data-finding="stops"></span> <span id="stops-dek"></span></p></header>
     <figure class="fig">
       <div class="chart" id="stop-chart"></div>
       <figcaption id="stop-caption"></figcaption>
     </figure>
-    <h3 class="subhead" data-finding="lag">Results deadlines</h3>
+    <h3 class="subhead">Results deadlines</h3>
+    <p class="dek"><span data-finding="lag"></span></p>
     <figure class="fig">
       <div class="chart" id="lag-chart"></div>
       <figcaption id="lag-caption"></figcaption>
@@ -317,13 +323,11 @@
   </section>
 
   <div class="chapter wrap" id="ch-money" data-chapter="money">
-    <p class="chapter-no">Part 4</p>
     <h2 class="chapter-title">Money</h2>
-    <p class="chapter-dek">What NIH RePORTER lists for NLM, and for NIH as a whole.</p>
   </div>
 
   <section class="story wrap" id="funding" data-lens="funding" data-nav="Funding">
-    <header class="head"><p class="label">NIH funding</p><h2 data-finding="funding">NIH funding</h2><p class="dek" id="funding-dek"></p></header>
+    <header class="head"><h2>NIH funding</h2><p class="dek"><span data-finding="funding"></span> <span id="funding-dek"></span></p></header>
     <figure class="fig">
       <div class="chart" id="ic-treemap"></div>
       <figcaption id="ic-caption"></figcaption>
@@ -347,13 +351,14 @@
   </section>
 
   <section class="story wrap" id="geography" data-lens="funding" data-nav="Geography">
-    <header class="head"><p class="label">Geography</p><h2 data-finding="states">Geography</h2><p class="dek" id="geo-dek"></p></header>
+    <header class="head"><h2>NIH awards by state</h2><p class="dek"><span data-finding="states"></span> <span id="geo-dek"></span></p></header>
     <figure class="fig">
       <div class="tabs" role="tablist" id="state-tabs"></div>
       <div class="chart" id="state-map"></div>
       <figcaption id="state-caption"></figcaption>
     </figure>
-    <h3 class="subhead" data-finding="geography">PubMed author countries</h3>
+    <h3 class="subhead">PubMed author countries</h3>
+    <p class="dek"><span data-finding="geography"></span></p>
     <figure class="fig">
       <div class="chart" id="countries-chart"></div>
       <figcaption>PubMed records whose author affiliations name each country, for papers dated 2015 and 2025, log scale. A paper counts once for every country it names. Source: PubMed affiliation field.</figcaption>
@@ -361,56 +366,65 @@
   </section>
 
   <div class="chapter wrap" id="ch-reference" data-chapter="reference">
-    <p class="chapter-no">Part 5</p>
     <h2 class="chapter-title">History and reference</h2>
-    <p class="chapter-dek">How the library got here, and what you need to query it yourself.</p>
   </div>
 
   <section class="story wrap" id="history" data-lens="funding" data-nav="Timeline">
-    <header class="head"><p class="label">History</p><h2 data-finding="history">History</h2><p class="dek">Drag to pan, use the buttons or Ctrl and scroll to zoom. Tap a mark for details.</p></header>
+    <header class="head"><h2>Timeline</h2><p class="dek"><span data-finding="history"></span></p></header>
     <figure class="fig">
       <div class="figtools">
         <span id="timeline-range"></span>
         <span class="eras" id="timeline-eras"></span>
-        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out">Zoom out</button>
+        <button type="button" id="zoom-in">Zoom in</button>
         <button type="button" id="zoom-reset">All</button>
       </div>
       <div class="chart timeline" id="timeline-svg"></div>
       <p class="tl-detail" id="timeline-detail" aria-live="polite"></p>
-      <figcaption>Events, directors and launches on one axis.</figcaption>
+      <figcaption>Open circles are NLM events and filled circles are NCBI events. Bars are the terms of directors, and diamonds are launches.</figcaption>
     </figure>
     <div class="chips" id="timeline-tags" role="group" aria-label="Filter events by topic"></div>
     <ol class="events" id="timeline-list"></ol>
   </section>
 
   <section class="story wrap" id="projects" data-nav="Projects">
-    <header class="head"><p class="label">Projects</p><h2>Fifteen resources, by start year</h2></header>
-    <div class="scroll"><table id="projects-table" class="data"></table></div>
+    <header class="head"><h2>NLM and NCBI resources</h2></header>
+    <div class="scroll"><table id="projects-table" class="data stack"></table></div>
   </section>
 
   <section class="story wrap" id="odd" data-nav="Oddities">
-    <header class="head"><p class="label">Oddly specific</p><h2>Things we did not expect to find</h2></header>
-    <button id="shuffle" type="button" class="textbtn">Pick one at random</button>
+    <header class="head"><h2>Unusual records</h2></header>
     <ol class="oddities" id="oddities"></ol>
   </section>
 
   <section class="story wrap" id="decoder" data-lens="bioinfo" data-nav="Decoder">
-    <header class="head"><p class="label">Identifier decoder</p><h2>What is NM_000518.5?</h2><p class="dek">Paste a PMID, PMCID, NCT, rs, RefSeq, GCF, PRJNA, SRR, GSE, MeSH, CID or txid.</p></header>
+    <header class="head"><h2>Identifier decoder</h2><p class="dek">Identifiers from PubMed, PMC, ClinicalTrials.gov, dbSNP, RefSeq, GenBank, SRA, GEO, MeSH, PubChem and Taxonomy.</p></header>
     <label class="decoder-input"><span class="sr">Identifier</span><input id="decoder-input" type="text" placeholder="NM_000518.5" autocomplete="off" spellcheck="false"></label>
     <div id="decoder-out" class="decoded" aria-live="polite"></div>
     <div class="chips" id="examples"></div>
   </section>
 
   <section class="story wrap" id="reference" data-lens="bioinfo funding" data-nav="APIs">
-    <header class="head"><p class="label">Reference</p><h2>Limits, cadences and accession prefixes</h2></header>
-    <div class="scroll"><table id="api-table" class="data"></table></div>
+    <header class="head"><h2>Rate limits, update schedules and accession prefixes</h2></header>
+    <div class="scroll"><table id="api-table" class="data stack"></table></div>
     <div class="scroll"><table id="cadence-table" class="data"></table></div>
     <div class="scroll"><table id="refseq-prefixes" class="data"></table></div>
   </section>
 
+  <section class="story wrap" id="readme" data-nav="Notes">
+    <header class="head"><h2>Notes on the counts</h2></header>
+    <ul class="prose">
+      <li>PubMed counts are records. They include reviews, letters, errata and comments as well as research papers.</li>
+      <li>MeSH headings are assigned by indexing, which has been automatic since April 2022. A heading has counts only from the year when MeSH added it.</li>
+      <li>Citing records are PubMed's "Cited by" links. PubMed calls them incomplete, and other citation indexes count more.</li>
+      <li>Dollars are the award amounts that NIH RePORTER lists for a fiscal year. They differ from appropriations.</li>
+      <li>ClinicalTrials.gov also registers observational studies. On this page a trial is an interventional study.</li>
+      <li>The reasons for termination are sorted by keyword from free text, so their counts are approximate.</li>
+    </ul>
+  </section>
+
   <section class="story wrap" id="sources" data-nav="Sources">
-    <header class="head"><p class="label">Sources</p><h2>Where every number comes from</h2><p class="dek" id="data-use"></p></header>
+    <header class="head"><h2>Sources</h2><p class="dek" id="data-use"></p></header>
     <div class="srcgroups" id="source-list"></div>
   </section>
 </main>

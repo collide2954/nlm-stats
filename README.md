@@ -1,36 +1,34 @@
-# NLM & NCBI in Numbers
+# NLM and NCBI in numbers
 
-One static page about what the U.S. National Library of Medicine and NCBI hold, what NIH pays for, and the odd corners in between. Annotated charts, a treemap of NIH funding, a zoomable timeline and waffle charts, all hand-built SVG with no runtime dependencies.
+One static page of counts from the databases of the U.S. National Library of Medicine (NLM), its National Center for Biotechnology Information (NCBI), ClinicalTrials.gov and NIH RePORTER. The charts are SVG that `src/charts.js` draws. The page runs without other libraries.
 
-Lenses at the top filter the page: `?lens=bioinfo`, `?lens=stats` or `?lens=funding`.
+The buttons at the top show part of the page. `?lens=bioinfo`, `?lens=stats` and `?lens=funding` in the address do the same.
 
-## Run it
+## Commands
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `npm run serve` | Serves the page at http://127.0.0.1:8080/ |
-| `npm run lint` | ESLint, Stylelint and html-validate, each with a no-comments rule |
-| `npm test` | Lint, unit tests, and Playwright end-to-end tests at desktop and mobile widths |
-| `npm run snapshot` | Rebuilds `src/snapshot.js` from E-utilities, ClinicalTrials.gov, NIH RePORTER, GenBank and RefSeq (about 35 minutes) |
+| `npm run lint` | Runs ESLint, Stylelint and html-validate, which also reject comments |
+| `npm test` | Runs the linters, the unit tests, and Playwright tests at desktop and phone widths |
+| `npm run snapshot` | Rebuilds `src/snapshot.js` from the public sources in about 35 minutes |
 | `npm run snapshot -- types genbank` | Rebuilds only the named sections |
 
-## Publish it
+## Publishing
 
-1. Merge this branch into `master`.
-2. In the repository on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. The `Publish site` workflow deploys to `https://collide2954.github.io/nlm-stats/` on every push to `master` and after each weekly snapshot.
+The `Publish site` workflow deploys to https://collide2954.github.io/nlm-stats/ after every push to `master` and after each weekly snapshot. The repository's Pages source must be set to GitHub Actions.
 
-`.github/workflows/snapshot.yml` rebuilds the data every Sunday and commits it when numbers change.
+`.github/workflows/snapshot.yml` rebuilds the data every Sunday. When a source fails, its section keeps the last values, the run shows a warning, and the page shows the range of dates.
 
-## Where things live
+## Files
 
-- `src/facts.js`: timeline, projects, people, API limits, cadences and oddities, each tied to a source URL.
-- `src/queries.js`: every query behind the counts.
-- `src/findings.js`: the section headlines, computed from the data so they stay true after each update.
-- `src/charts.js`: the SVG chart engine and animations.
-- `scripts/snapshot.mjs`: the weekly data pull. `scripts/export.mjs` writes it out as `snapshot.json`, which the published site links for download.
-- `og.png`: the preview image shown when the link is shared.
+- `src/facts.js` has the timeline, projects, people, API limits and update schedules, each with a source URL.
+- `src/queries.js` has every query behind the counts.
+- `src/findings.js` writes the first sentence of each section from the data.
+- `src/charts.js` draws the charts.
+- `scripts/snapshot.mjs` pulls the data every week. `scripts/export.mjs` writes it to `snapshot.json`, which the page links as a download.
+- `og.png` is the preview picture of a shared link.
 
 ## Reading the numbers
 
-The page opens with a short guide. In brief: PubMed counts are records, not only papers; MeSH-based counts shift with indexing, which has been automated since April 2022; citation counts are PubMed's own "Cited by" links, which PubMed calls incomplete; dollars are award amounts listed in NIH RePORTER, not appropriations; "trials" means interventional studies.
+A PubMed count is a count of records, and some records are not papers. Counts based on MeSH move when indexing changes, and indexing has been automatic since April 2022. Citation counts come from PubMed's "Cited by" links, which PubMed calls incomplete. Dollars are award amounts in NIH RePORTER. They are not appropriations. A trial is an interventional study.

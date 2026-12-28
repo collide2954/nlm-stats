@@ -37,19 +37,19 @@ const fixture = {
 
 test('findings states each section as a fact', () => {
   const f = findings(fixture);
-  assert.equal(f.entrez, 'Protein alone holds 1.66 billion records');
-  assert.equal(f.pubmed, '2025 was PubMed’s biggest year yet: 1.88 million records');
+  assert.equal(f.entrez, 'Protein is the largest Entrez database, with 1.66 billion records');
+  assert.equal(f.pubmed, '2025 has more PubMed records than any other year, 1.88 million');
   assert.equal(f.types, 'Reviews outnumber randomized trials 6 to 1');
   assert.equal(f.facets, '88.1% of PubMed is in English');
-  assert.equal(f.methods, 'Mendelian randomization papers grew 12-fold in five years');
+  assert.equal(f.methods, 'PubMed records on Mendelian randomization increased 12-fold in five years');
   assert.equal(f.trials, '24.1% of completed trials have posted results');
   assert.equal(f.design, '55.5% of trials are open label');
-  assert.equal(f.funding, '81.6% of NLM’s FY2025 award dollars stay inside NLM');
+  assert.equal(f.funding, "Intramural research receives 81.6% of NLM's FY2025 award dollars");
   assert.equal(f.ics, 'NLM ranks 2nd of 3 NIH institutes and centers by award dollars');
-  assert.equal(f.genbank, 'Triticum aestivum tops GenBank by bases. Humans rank 3rd');
-  assert.equal(f.seqdata, 'Amplicon runs outnumber whole genomes in SRA');
+  assert.equal(f.genbank, 'Triticum aestivum has the most bases in GenBank, and human is 3rd');
+  assert.equal(f.seqdata, 'SRA has more amplicon experiments than whole-genome experiments');
   assert.equal(f.papers, 'The 1990 BLAST paper has 40,937 citing records in PubMed');
-  assert.equal(f.history, '190 years from a $150 book budget');
+  assert.equal(f.history, 'NLM dates its founding to 1836, the year of a first appropriation of $150 for books');
 });
 
 test('findings fall back when a pattern no longer holds', () => {
@@ -58,16 +58,16 @@ test('findings fall back when a pattern no longer holds', () => {
   flipped.groups[2].items[0].count = 1;
   flipped.genbank.organisms = [{ species: 'Homo sapiens' }];
   const f = findings(flipped);
-  assert.equal(f.pubmed, 'PubMed’s biggest year was 2024: 1.74 million records');
-  assert.equal(f.seqdata, 'WGS leads SRA library strategies');
-  assert.equal(f.genbank, 'Homo sapiens tops GenBank by bases');
+  assert.equal(f.pubmed, '2024 has more PubMed records than any other year, 1.74 million');
+  assert.equal(f.seqdata, 'WGS is the most common library strategy in SRA');
+  assert.equal(f.genbank, 'Homo sapiens has the most bases in GenBank');
 });
 
 test('findings work on the real snapshot', () => {
   const f = findings(snapshot);
   for (const [key, text] of Object.entries(f)) {
     assert.equal(typeof text, 'string', key);
-    assert.ok(text.length > 10 && text.length < 90, `${key}: ${text}`);
+    assert.ok(text.length > 10 && text.length < 100, `${key}: ${text}`);
     assert.doesNotMatch(text, /undefined|NaN|null/, key);
   }
 });
@@ -75,7 +75,7 @@ test('findings work on the real snapshot', () => {
 test('findings use a common name when one is known', () => {
   const named = structuredClone(fixture);
   named.genbank.organisms[0].common = 'bread wheat';
-  assert.equal(findings(named).genbank, 'Bread wheat tops GenBank by bases. Humans rank 3rd');
+  assert.equal(findings(named).genbank, 'Bread wheat has the most bases in GenBank, and human is 3rd');
 });
 
 test('findings for growth, access, geography, genes and variants', () => {
@@ -97,10 +97,10 @@ test('findings for growth, access, geography, genes and variants', () => {
   const f = findings(more);
   assert.equal(f.growth, 'SRA added 9 times as many records in 2025 as in 2015');
   assert.equal(f.access, '50% of PubMed records dated 2025 are free to read');
-  assert.equal(f.geography, 'Authors in China appear on 502,433 records dated 2025, the most of 2 countries checked');
-  assert.equal(f.states, 'California draws the most NIH award dollars: $5B');
-  assert.equal(f.genes, 'TNF is linked to 30,000 PubMed records, the most of 2 genes here');
-  assert.equal(f.variants, '71.1% of ClinVar records rest on a single submitter');
+  assert.equal(f.geography, 'Authors in China appear on 502,433 records dated 2025, the most of the 2 countries shown');
+  assert.equal(f.states, 'Organizations in California receive the most NIH award dollars, $5B');
+  assert.equal(f.genes, 'TNF is linked to 30,000 PubMed records, the most of the 2 genes shown');
+  assert.equal(f.variants, '71.1% of ClinVar records come from a single submitter');
 });
 
 const yr = (pairs) => pairs.map(([year, count]) => ({ year, count }));
@@ -148,14 +148,14 @@ test('findings for machine text, extremes, subjects and trial fate', () => {
     lag: { n: 27584, peak: 11, months: [...Array(11).fill(100), 7053, ...Array(37).fill(100)] },
   };
   const f = findings(more);
-  assert.equal(f.vocab, '‘delve’ appeared 35 times as often in 2024 abstracts as in 2019');
+  assert.equal(f.vocab, "'delve' appeared 35 times as often in 2024 abstracts as in 2019");
   assert.equal(f.zombies, '451 later records cite Mehra, N Engl J Med 2020, retracted in 2020');
-  assert.equal(f.classics, 'A 2001 qPCR ΔΔCt paper has 2.2 times BLAST’s citing records');
-  assert.equal(f.extremes, 'NIH’s largest FY2025 award line is NLM’s own: $357.2M');
+  assert.equal(f.classics, "A 2001 qPCR ΔΔCt paper has 2.2 times BLAST's citing records");
+  assert.equal(f.extremes, "The largest NIH award of FY2025 is NLM's own, $357.2M");
   assert.equal(f.subjects, 'Mice overtook rats in 2002');
   assert.equal(f.sex, 'Women-only studies outnumber men-only studies 1.8 to 1');
   assert.equal(f.outbreaks, 'In 2021, 1 in 13 PubMed records mentioned COVID-19');
-  assert.equal(f.stops, 'Slow enrollment ends 41.7% of terminated trials that give a reason');
+  assert.equal(f.stops, 'Slow enrollment is the reason for 41.7% of the terminated trials that state one');
   assert.equal(f.lag, '25.6% of trial results arrive in the last month before the deadline');
 });
 
@@ -179,9 +179,9 @@ test('subject and trial findings fall back when the pattern changes', () => {
   const f = findings(more);
   assert.equal(f.subjects, 'Mice have outnumbered rats in every year since 2000');
   assert.equal(f.sex, 'Men-only studies outnumber women-only studies 1.3 to 1');
-  assert.equal(f.stops, 'Sponsor or business decision ends 50% of terminated trials that give a reason');
+  assert.equal(f.stops, 'Sponsor or business decision is the reason for 50% of the terminated trials that state one');
   assert.equal(f.lag, 'Trial results most often arrive 5 months after completion');
-  assert.equal(f.extremes, 'NIH’s largest FY2025 award line goes to NCI: $200M');
+  assert.equal(f.extremes, 'The largest NIH award of FY2025 is from NCI, $200M');
 });
 
 test('the classics headline uses the same BLAST count as the papers section', () => {
@@ -191,9 +191,9 @@ test('the classics headline uses the same BLAST count as the papers section', ()
     { label: 'Livak, qPCR ΔΔCt 2001', pmid: '11846609', citedBy: 88000 },
     { label: 'Altschul, BLAST 1990', pmid: '2231712', citedBy: 40945 },
   ];
-  assert.equal(findings(more).classics, 'A 2001 qPCR ΔΔCt paper has 2.2 times BLAST’s citing records');
+  assert.equal(findings(more).classics, "A 2001 qPCR ΔΔCt paper has 2.2 times BLAST's citing records");
   more.classics[0].citedBy = 90000;
-  assert.equal(findings(more).classics, 'A 2001 qPCR ΔΔCt paper has 2.3 times BLAST’s citing records');
+  assert.equal(findings(more).classics, "A 2001 qPCR ΔΔCt paper has 2.3 times BLAST's citing records");
 });
 
 test('the reviews-to-trials ratio uses the last complete year when yearly counts exist', () => {
