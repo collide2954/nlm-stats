@@ -87,6 +87,7 @@ test('bar charts show a tooltip on hover', async () => {
   await page.hover('#pubmed-chart [data-year="2020"]');
   const count = snapshot.pubmed.years.find((y) => y.year === 2020).count;
   assert.match(await page.textContent('#tip'), new RegExp(`${exact(count)}[\\s\\S]*2020`));
+  assert.doesNotMatch(await page.innerText('#tip'), /null|undefined/);
   assert.equal(await page.isVisible('#tip'), true);
   await page.close();
 });
