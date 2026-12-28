@@ -701,7 +701,7 @@ const renderSources = () => {
     `. Cite as: NLM and NCBI in numbers, snapshot of ${longDate(snapshot.generated.slice(0, 10))}. ${SITE}`);
   fill('#foot',
     h('p', {}, 'Not an official NLM or NCBI site.'),
-    h('p', { class: 'made' }, 'Made by a person, with help from AI tools. Every line, chart and figure was reviewed before publishing. The numbers update on their own every Sunday.'));
+    h('p', { class: 'made' }, 'Made by a person, with help from AI tools. The numbers update on their own every Sunday.'));
 };
 
 const SEARCHABLE = [
